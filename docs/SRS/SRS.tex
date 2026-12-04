@@ -163,6 +163,7 @@ Oct 28th 2026 & 1.4 & Add more requirements after peer review and interviews\\
 Oct 29th 2026 & 1.5 & NFR re-organization, additions \\
 Oct 30th 2026 & 1.5 & Addressed conflicts in defintions and acronyms, added likely changes, and added more requirements after peer review and interviews\\
 Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide review\\
+Dec 3rd 2026  & 1.7 & Update SRS with changes from Dr. Smith SRS walkthrough\\
 \bottomrule
   \end{tabularx}
 
@@ -289,10 +290,10 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
   \textbf{Major functionality.} \projname{} covers the lifecycle from project proposal to team project approval.
   Within that boundary the system:
   \begin{itemize}
-    \item provides proposal templates for supervisors and for students, so that projects are described
-    consistently;
-    \item lets instructors review supervisors' project proposals before they are listed, and agree changes
-    with the supervisors;
+    \item provides proposal templates for supervisors and for students, with fields the course instructor can configure,
+    so that projects are described consistently;
+    \item lets instructors review project proposals from supervisors and students before they are listed,
+    edit supervisors' proposals directly, and agree changes with supervisors and students;
     \item provides a searchable catalog of projects showing which are open, taken, or able to take
     more teams;
     \item lets students and teams create structured profiles of their skills, experience, interests, and work style
@@ -313,10 +314,12 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     which supervisors' projects were not selected, so that those supervisors can be informed;
     \item provides guidance and automation to help students meet all requirements when submitting their projects for
     approval, and when submitting changes to their project information;
-    \item lets instructors and TAs approve, request changes to, or reject a team's project submission and later
+    \item lets instructors and TAs (if enabled) approve, request changes to, or reject a team's project submission and later
     changes to its information;
-    \item lets instructors and TAs populate a course with its enrolled students from Avenue to Learn (or by file upload),
-    and shows which enrolled students are not yet on a team;
+    \item lets instructors and TAs populate a course by uploading the classlist exported from Avenue to Learn,
+    flags accounts that do not match the classlist, and shows which enrolled students are not yet on a team;
+    \item tracks completion of IP agreements on each user's checklist for projects with IP concerns;
+    \item optionally gives reviewers an AI-generated review of a team's submission.
     \item lets instructors configure which features are enabled and disabled for full flexibility
   \end{itemize}
 
@@ -334,6 +337,7 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     of supervisors for them.
     \item It does not schedule meetings or provide direct messaging between users. Meetings take place
     outside the platform, and discussion is limited to comment threads on posts and applications.
+    \item It does not store signed IP or confidentiality agreements; it links to the templates and tracks completion on checklists.
     \item It does not handle supervision after a project begins, such as feedback requests to
     supervisors, team performance concerns, or grading.
   \end{itemize}
@@ -359,10 +363,11 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
           \item Course instructors, who configure their course, populate it with enrolled students, approve project
           proposals, approve team projects, and manage users and project status.
           \item TAs, who help instructors administer the course. TAs can populate enrolled students and course information,
-          view projects and teams, and participate in the team project approval process.
+          view projects and teams, and participate in the team project approval process only if enabled.
           TAs do not take part in the approval of project proposals.
           Instructors and TAs may also hold the administrator permission, which lets them manage users' course
           association and roles, read the external-provider error log, and delete data that other users cannot.
+          Instructors can grant the TA role. Only administrators can grant the instructor and administrator roles.
         \end{itemize}
       \item \textbf{Development Team:} Ayush Patel, Waqar Ul-Hassan, Ahmed Rashrash, and Andrew Habib.
     \end{itemize}
@@ -391,35 +396,34 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     Student-proposed project & A project proposed by a student team rather than by a supervisor.\\
     Project status & The position of a project proposal or listing in its lifecycle, for example Draft,
     Open, Full, or Closed. See Figure~\ref{fig:lifecycle}. \\
+    Proposer type & Whether a project was proposed by a supervisor or by a student. Determines which lifecycle track it follows.\\
     Team-project status & The position of one team's relationship to a project, for example Applied,
-    Agreed, or Approved. Each team on a project has its own. See Figure~\ref{fig:lifecycle}. \\
+    Ready to Submit, or Approved. Each team on a project has its own. See Figure~\ref{fig:lifecycle}. \\
     Student profile & A student's skills, experience, interests, work style, and project preferences, visible to
-    other students and to supervisors.\\
+    other students and to supervisors if a student is on a team that applies to their project.\\
     Team profile & A description of a team's members and shared goals, project interests, and work style.\\
     Supervisor capacity & The number of teams a supervisor is willing to supervise on a project.\\
     Team formation rules & Course rules on team composition: which programs may work together on
     which projects, and the minimum and maximum team size.\\
-    Proposal approval & The course instructor's review of a supervisor's project proposal before it is
+    Proposal approval & The course instructor's review of a supervisor's and student's project proposal before it is
     listed for students. The instructor may list it as submitted, work with the supervisor to make changes, or
-    reject it. \\
-    Team project approval & The course instructor or TA's decision to approve a team's selected project
+    reject it. For supervisor-proposed projects the instructor may also edit the proposal directly.\\
+    Team project approval & The reviewer's decision to approve a team's selected project
     and membership \\
-    Approval mode & How a course carries out team project approval: in-platform (review runs in \projname{}), external (review happens outside \projname{}; an instructor or TA records the outcome manually), or integrated (an approval adapter reads the outcome from the external system).\\
-    Approval adapter & A component that reads the approval outcome of a team project from an external approval system and updates the team-project status. Integrated mode is only available for courses that have an adapter.\\
+    Approval mode & How a course carries out team project approval: in-platform (review runs in \projname{}), external (review happens outside \projname{}; an instructor or TA records the outcome manually).\\
     Custom document & A deliverable, chosen by each team from a list, that suits the type of project
     (for example, a usability testing report).\\
-    TA & Teaching assistant who supports a capstone course. TAs can populate course information, view projects and teams, and take part in team project approval, and may be assigned to specific teams. A TA does not take part in project proposal approval.\\
+    TA & Teaching assistant who supports a capstone course. TAs can populate course information, view projects and teams, and take part in team project approval only if enabled, and may be assigned to specific teams. A TA does not take part in project proposal approval.\\
     Administrator & An instructor or TA with the administrator permission (\texttt{is\_admin} set), who can manage users' course association and roles, read the external-provider error log, and delete data that other users cannot. Not a separate role.\\
     MacID & A McMaster University user account identifier.\\
     Avenue to Learn (Avenue) & McMaster's learning management system. It holds course enrollment for courses that have
     an Avenue site, which is optional. \\
-    Enrollment list & The list of students enrolled in a capstone course, imported from Avenue to Learn or uploaded from a
-    file. \\
-    External supervisor & A supervisor who signs in without a McMaster account. Every external sign-in is an
-    external supervisor, who is \emph{unverified} until an instructor approves a project proposal that the supervisor submitted, and \emph{verified} afterwards.\\
-    Verified external supervisor & An external supervisor whose project proposal has been approved by an instructor.
-    Can additionally read student profiles and student-proposed projects.
-    Never able to read other supervisors' proposals or projects.\\
+    Enrollment list & The file exported from Avenue to Learn and uploaded to \projname{} listing a course's enrolled students (student number, MacID, first and last name, email).\\
+    Reviewer & The instructor, or a TA when TA approval is enabled for the course.\\
+    Internal supervisor & A supervisor who registered with a verified mcmaster.ca email address.\\
+    External supervisor & A supervisor who registered with a non-McMaster email address.\\
+    Verified supervisor & An internal or external supervisor whose project proposal has been approved by an instructor. Can additionally see all listed projects, student-proposed projects, and the student and team profiles of teams that applied to their own projects.\\
+    Flagged account & An account whose self-declared role or course does not match the classlist, shown to instructors for review.\\
     \bottomrule
     \caption{Definitions and Acronyms} \label{tab:DefinitionsAndAcronyms}
   \end{longtable}
@@ -629,13 +633,13 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     For instance, saying ``material properties'' provides some information, but it
     stays away from the detail of listing every required properties.}
 
-  The entities that interact with \projname{} are students, supervisors, course instructors, TAs,
-  authentication providers, an email service, Avenue to Learn, and the external approval systems of courses that do not
-  carry out approval within \projname{}.
+  The entities that interact with \projname{} are students, supervisors, course instructors, TAs, and an
+  email service.
 
   \begin{itemize}
     \item Student Responsibilities:
     \begin{itemize}
+      \item Register with a mcmaster.ca address, choosing the student role and course.
       \item Provide an accurate profile including skills, experience, interests, work style, and project preferences.
       \item Provide accurate team information and project proposals, including student-proposed projects.
       \item Express interest in projects, take part in discussions, and respond to supervisors' decisions.
@@ -662,33 +666,21 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     \begin{itemize}
       \item Populate the platform with course information, including the enrollment list, course process,
       timeline, expectation information and examples of past projects.
-      \item Assist the instructor in team project approvals, requests for changes, and rejections.
+      \item Assist the instructor in team project approvals, requests for changes, and rejections, if enabled.
       \item Update project and team status as directed by instructors, in courses where approval
       takes place outside \projname{}.
       \item Assist instructors in keeping records accurate.
       \item With the administrator permission: manage users' course association and assigned roles, review the log of external-provider errors, and carry out deletions that ordinary users cannot make.
     \end{itemize}
-    \item Authentication Provider Responsibilities:
-    \begin{itemize}
-      \item Verify the identity of users who sign in, including users with and without McMaster accounts.
-    \end{itemize}
     \item Email Service Responsibilities:
     \begin{itemize}
       \item Deliver the notifications generated by \projname{} to users' email addresses.
-    \end{itemize}
-    \item External Approval System Responsibilities:
-    \begin{itemize}
-      \item In courses that carry out approval outside \projname{}, carry out approval of teams and projects.
-      In integrated mode, make the outcome available to an approval adapter, which updates \projname{}. In external mode,
-      instructors or TAs record the outcome in \projname{} manually.
-    \end{itemize}
-    \item Avenue to Learn Responsibilities:
-    \begin{itemize}
-      \item For courses that have an Avenue site, provide the list of enrolled students (name, email or MacID,
-      program, and course) to \projname{}.
+      \item Deliver verification and password-reset emails.
     \end{itemize}
     \item \projname{} Responsibilities:
     \begin{itemize}
+      \item Register users, verify their email addresses, and authenticate them.
+      \item Flag accounts that do not match the imported enrollment list.
       \item Provide proposal templates, and check that required project, profile, and team information is
       present and well formed.
       \item Show current project status, availability, and supervisor capacity.
@@ -700,6 +692,8 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
       \item Restrict what each user can see and change according to their role.
       \item Record who made each change to a project or team, and when.
       \item Notify users of events that need their attention.
+      \item Generate draft messages to supervisors of unselected projects.
+      \item Check that fields the instructor marks required are present in proposals and submissions.
       \item Provide instructors with an overview of projects, teams, and their status across courses.
       \item Suggest compatible teammates and projects based on profile data.
     \end{itemize}
@@ -770,21 +764,20 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
     installation. An internet connection is required.
     \item \textbf{Modular features.} Each major feature shall be able to be enabled or disabled
     independently for each course, so that a course can use only the parts that fit its process.
-    \item \textbf{Independent of any one approval tool.} \projname{} shall not depend on a specific
-    external tool, such as the GitLab merge request process used by the Software Engineering course,
-    to function. It shall support courses that carry out approval in the platform (in-platform mode), courses that carry
-    it out elsewhere and record the outcome manually (external mode), and, where an approval adapter exists, courses that synchronize with an external process (integrated mode).
-    \item \textbf{Users outside the university.} \projname{} shall support users who do not have a
-    McMaster account (such as industry sponsors) alongside users who do. An external identity provider
-    cannot confirm who a person is, so external supervisors have restricted access until an instructor
-    approves one of their project proposals (see \rref{FR_ExternalSupervisorVerification} and
-    \rref{FR_ExternalSupervisorScope}).
+    \item \textbf{Independent of external approval tools.} \projname{} shall not integrate with any external
+    approval tool, such as GitLab. It shall support courses that carry out approval in the platform
+    (in-platform mode) and courses that carry it out elsewhere and record the outcome manually (external mode).
+    \item \textbf{Users with and without McMaster accounts.} \projname{} shall authenticate all users through
+    local registration with a verified email address, because McMaster single sign-on will most likely not be available.
+    A mcmaster.ca address is accepted as McMaster affiliation only after the user verifies the mailbox.
+    Supervisors have restricted access until an instructor approves one of their proposals (see \rref{FR_SupervisorVerification} and \rref{FR_SupervisorScope}).
     \item \textbf{Configurable course rules.} As \projname{} should be extensible to different capstone courses,
     course-specific rules, such as which programs may work together on which projects and the minimum and maximum
     team size, shall be set by the course instructor as configuration and shall not be fixed in the design.
-    \item \textbf{Configurable enrollment source.} \projname{} shall obtain a course's enrollment list from Avenue to
-    Learn where the course has an Avenue site, and shall also accept an uploaded file, since having an
-    Avenue site is optional.
+    \item \textbf{Enrollment list file import.} \projname{} shall obtain a course's enrollment from the enrollment list file exported
+    from Avenue to Learn, and shall also allow manual entry.
+    \item \textbf{Optional AI features.} Any AI feature shall be disableable per course and shall not send
+    personal or confidential data to a provider not approved under FIPPA (see \dprref{DPR_AIDataLimits}).
   \end{itemize}
 
 % ==============================================================
@@ -800,10 +793,11 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
   \noindent \begin{itemize}
       % ---------- Project proposals ----------
      \item[]\reqitem{srnum}{SR_ProposalTemplate}
-        Supervisors and instructors shall be able to propose a project using an
+        Supervisors and students shall be able to propose a project using an
         structured template rather than a unstructured description. The template should
         include the expected scope/goals, the capstone team's deliverables, project impact, 
-        industry or field of study, confidentiality, and IP concerns. (\stkS, \stkSEI, \stkES)
+        industry or field of study, confidentiality, and IP concerns.
+        The template fields shall be configurable by the course instructor. (\stkS, \stkSEI, \stkES)
 
       \item[]\reqitem{srnum}{SR_OptionalFields}
         The proposal template shall clearly distinguish required fields from optional ones,
@@ -821,10 +815,10 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
         project. (\stkES)
 
         \item[]\reqitem{srnum}{SR_StudentProposals}
-        Student teams shall have a documented process for proposing their
-        own project, including a template and guidance on how to calibrate the scope.
-        Student-proposed projects shall be visible to supervisors so that teams and supervisors
-        can find each other without the system matching them. (\stkS, \stkIS, \stkCI)
+        Student teams shall have a documented process for proposing their own project, including a template
+        and guidance on scope. Student-proposed projects shall be approved by the instructor before they
+        are visible to others. Verified supervisors can see them, but supervisors are not expected to review them,
+        and a student-proposed project need not have a supervisor. (\stkS, \stkIS, \stkCI, \stkSEI)
 
         % ---------- Project discovery and selection ----------
         \item[]\reqitem{srnum}{SR_BrowseProjects}
@@ -834,15 +828,15 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
         \item[]\reqitem{srnum}{SR_ProjectStatus}
         All stakeholders should be able to see the status of all projects they are permitted to view
         (e.g., open, full, closed) and the stage each team has reached on a project (e.g., applied,
-        agreed, approved) at any time. (\stkS, \stkES, \stkSEI, \stkCI)
+        ready to submit, approved) at any time. (\stkS, \stkES, \stkSEI, \stkCI)
 
         \item[]\reqitem{srnum}{SR_StatusNotify}
         Stakeholders shall be notified when the status of a project they care
         about changes via email. (\stkS, \stkES)
 
         \item[]\reqitem{srnum}{SR_UnselectedProjects}
-        The instructors and TAs will be able to identify which projects have not been
-        selected after project selection, in order to follow up with their supervisors. (\stkSEI)
+        The instructors and TAs will be able to identify which projects have not been selected,
+        and instructors shall be given a draft message for each affected supervisor that they can edit and send. (\stkSEI)
 
         % ---------- Approval ----------
         \item[]\reqitem{srnum}{SR_HumanApproval}
@@ -865,8 +859,8 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
         team composition data (e.g., all students are in exactly one team). (\stkSEI)
 
         \item[]\reqitem{srnum}{SR_TeamSubmissionChecks}
-        When a team submits its project for approval, the system will check that
-        all required information, documents, and repository setup exist. (\stkSEI)
+        When a team submits its project for approval, the system shall check that the fields the instructor
+        requires are filled in, and shall give reviewers non-blocking assistance with judging relevance. (\stkSEI)
 
         % ---------- Schedule and expectations ----------
         \item[]\reqitem{srnum}{SR_CrossCourseTimelines}
@@ -900,24 +894,30 @@ Nov 13th 2026 & 1.6 & Updated Likely Changes section to match the Module Guide r
         (\stkSEI, \stkES)
 
         \item[]\reqitem{srnum}{SR_TAApproval}
-        TAs shall be able to approve team projects in the same way as instructors, but shall not take part in the
-        approval of project proposals. (\stkSEI)
+        TA participation in team project approval shall be a course setting, off by default.
+        TAs never take part in the approval of project proposals. (\stkSEI)
 
         \item[]\reqitem{srnum}{SR_CourseConfig}
         Instructors shall be able to choose which features their course uses and set their course's rules, so that a
         course with a simpler process is not burdened by features it does not need. (\stkSEI, \stkTI, \stkCI)
 
         \item[]\reqitem{srnum}{SR_Enrollment}
-        Instructors and TAs shall be able to populate a course with its enrolled students without entering each student
-        by hand, using Avenue to Learn or through file upload, and they shall be able to see which enrolled
-        students are not yet on a team. (\stkSEI, \stkTI)
+        Instructors and TAs shall be able to populate a course with its enrolled students by uploading the
+        Avenue enrollment list, shall be shown accounts that do not match it, and shall be able to see which enrolled students are not yet on a team. (\stkSEI, \stkTI)
 
-        \item[]\reqitem{srnum}{SR_ExternalSupervisorAccess}
-        External supervisors shall be able to sign in without a McMaster account and immediately see the course
-        information, past project examples, and proposal template, so that they can propose a project. Their
-        confidential project ideas shall not be visible to other external supervisors or to people with no connection to the
-        course. Once an instructor approves an external supervisor's proposal, they shall also see student profiles and
-        student-proposed projects, but never other supervisors' projects. (\stkCI, \stkSEI, \stkES)
+        \item[]\reqitem{srnum}{SR_SupervisorAccess}
+        Supervisors, whether or not they have a McMaster account, shall be able to register and immediately
+        see course information, past project examples, and the proposal template, so that they can propose a
+        project. Once an instructor approves one of their proposals they shall also see all listed projects and
+        the profiles of teams that applied to their own projects. (\stkCI, \stkSEI, \stkES)
+
+        \item[]\reqitem{srnum}{SR_SelfRegistration}
+        Users with a McMaster email shall be able to register and choose whether they are a student or a
+        supervisor. (\stkSEI)
+
+        \item[]\reqitem{srnum}{SR_IPTracking}
+        Projects with IP concerns shall give all parties links to the IP documents and a checklist item with a
+        deadline to complete the agreement, without the platform storing signed documents. (\stkSEI)
 
   \end{itemize}
 
@@ -1036,9 +1036,7 @@ External Supervisor or Internal Supervisor (Marcus, Dr. Malik)
   \item The system shows the proposal template, with required and optional
     fields marked, links to guidelines, an FAQ, examples of past projects,
     and the course outline.
-  \item The supervisor fills in the project title, organization, contact,
-    scope and goals, expected team deliverables, project impact, field of
-    study, confidentiality, and IP concerns.
+  \item The supervisor fills in the fields of the course's proposal template (default fields in Table~\ref{tab:ProposalTemplate})
   \item The supervisor submits the proposal.
   \item The system confirms receipt and gives the proposal the status
     ``submitted''.
@@ -1051,6 +1049,8 @@ External Supervisor or Internal Supervisor (Marcus, Dr. Malik)
     it and does not allow submission.
   \item 3b. The supervisor is not ready to finish: the system saves a draft
     that can be completed later.
+  \item 3c. If the supervisor answers IP ``Maybe'' or ``Yes'', the system shows links to the IP guidelines and
+  agreement templates.
   \item 4a. The submission period is closed: the system informs the supervisor
     and does not accept the proposal.
 \end{itemize}
@@ -1062,7 +1062,7 @@ External Supervisor or Internal Supervisor (Marcus, Dr. Malik)
 \end{itemize}
 
   \textbf{Related Requirements:} \idref{SR_ProposalTemplate},
-  \idref{SR_OptionalFields}, \idref{SR_ProposalGuidance}, \idref{SR_CourseInfoEarly}
+  \idref{SR_OptionalFields}, \idref{SR_ProposalGuidance}, \idref{SR_CourseInfoEarly}, \idref{SR_IPTracking}
 
 % ---------------- UC 2 ----------------
 \refstepcounter{ucnum} \label{UC_ReviewProposal}
@@ -1083,11 +1083,11 @@ Instructor (Dr. Reyes)
   \item The instructor opens the list of proposals awaiting review.
   \item The system shows the instructor a proposal with all the filled out fields, and whether the proposer is a verified supervisor.
   \item The instructor assesses the proposal against the approval criteria he has determined.
-  \item The instructor verifies that the proposer is a verified supervisor and not bad actor.
+  \item The instructor verifies that the proposer is a trusted supervisor or student and not a bad actor.
   \item The instructor approves the proposal by listing it.
-  \item The system changes the status from ``Proposal submitted'' to ``Open'' and notifies the
-    proposer. If the proposer is an unverified external supervisor, the system also marks them verified and
-    tells them that they can now see student profiles and student-proposed projects.
+  \item The system changes the status from Proposal submitted'' to Open'' (supervisor-proposed) or ``Listed''
+  (student-proposed) and notifies the proposer. If the proposer is an unverified supervisor,
+  the system marks them verified.
 \end{enumerate}
 
 \textbf{Alternative Flows}
@@ -1099,13 +1099,17 @@ Instructor (Dr. Reyes)
   \item 4b. The proposal does not have enough substance and cannot be fixed:
     the instructor rejects it with a reason, the system sets the status to ``Proposal rejected'',
     and notifies the proposer.
+  \item 4c. The proposal is supervisor-proposed and needs small changes (wording, typos):
+    the instructor edits it directly. The status stays ``Proposal submitted'', the change is recorded,
+    and the supervisor is notified of the edited fields.
+    Student-proposed projects are not edited by the instructor; the instructor requests changes instead (4a).
 \end{itemize}
 
 \textbf{Postconditions}
 \begin{itemize}
-  \item The proposal has the status ``Open'', ``Proposal changes requested'', or
+  \item The proposal has the status ``Open'', ``Listed'', ``Proposal changes requested'', or
     ``Proposal rejected'', and the full feedback history is saved.
-  \item If the proposer was an unverified external supervisor, they are now verified if the proposal was approved.
+  \item If the proposer was an unverified supervisor, they are now verified if the proposal was approved.
 \end{itemize}
 
   \textbf{Related Requirements:} \idref{SR_HumanApproval},
@@ -1122,14 +1126,14 @@ Student (Priya)
 \textbf{Preconditions}
 \begin{itemize}
   \item The student is registered in the course.
-  \item At least one project is listed (status ``Open'' or ``Full'').
+  \item At least one project is listed (status ``Open'', ``Listed'', ``Full'').
 \end{itemize}
 
 \textbf{Main Success Scenario}
 \begin{enumerate}
   \item The student opens the project list.
   \item The system shows all listed projects with their title, field of
-    study, summary, and status (``Open'' or ``Full'').
+    study, summary, and status (``Open'', ``Listed'', ``Full'').
   \item The student filters the list (e.g., by field of study or status).
   \item The student opens a project to read its full description, deliverables,
     and supervisor.
@@ -1163,7 +1167,7 @@ Student (Priya)
 \textbf{Preconditions}
 \begin{itemize}
   \item The student is a member of a registered team.
-  \item The project that the student's team is interested in has status ``open''.
+  \item The project that the student's team is interested in is supervisor-proposed and has status ``open''.
 \end{itemize}
 
 \textbf{Main Success Scenario}
@@ -1183,17 +1187,23 @@ Student (Priya)
   \item 2a. The project is not ``Open'' (it is ``Full'' or ``Closed''): the system tells the
     student the project is no longer available and shows the team's other
     preferences and open projects.
-  \item 3a. The supervisor declines, or the team withdraws, at any point before approval: the
-    team's status becomes ``Declined or withdrawn'' and interested parties are notified. If a slot
-    had been reserved (the supervisor had accepted), it is released and a ``Full'' project
-    becomes ``Open'' again.
+  \item 3a. The supervisor declines, or the team withdraws, before approval:
+  the team's status becomes ``Declined or withdrawn'' with the reason recorded.
+  If a slot had been reserved it is released and a ``Full'' project becomes ``Open'' again.
+  \item 3b. The project becomes ``Full'': the system moves every team still ``Applied'' to
+  ``Declined or withdrawn'' (reason: project full) and notifies them. When the project
+  becomes ``Open'' again, the system notifies those teams.
+  \item 3c. A team that withdrew, or was withdrawn because the project was full,
+  reopens its application while the project is ``Open'': its status returns to ``Applied''.
+  A team declined by the supervisor cannot reopen. A team reopening after holding a slot must be
+  accepted by the supervisor again.
 \end{itemize}
 
 \textbf{Postconditions}
 \begin{itemize}
   \item The team has an application with the status ``Applied'' and the project's status is
     unchanged. The supervisor may then accept (``Supervisor Accepts''), after which the team may
-    accept the working arrangement to become ``Agreed''. Team acceptance is unavailable before
+    accept the working arrangement to become ``Ready to Submit''. Team acceptance is unavailable before
     supervisor acceptance; discussion remains available while the application is ``Applied''.
     A slot is reserved when the supervisor
     accepts, and the project becomes ``Full'' only when all of its slots are reserved.
@@ -1212,7 +1222,7 @@ Student (Priya)
 
 \textbf{Preconditions}
 \begin{itemize}
-  \item The student's team has a project idea that is not on the project list.
+  \item The student has a project idea that is not on the project list. The student need not yet be on a team.
 \end{itemize}
 
 \textbf{Main Success Scenario}
@@ -1220,27 +1230,23 @@ Student (Priya)
   \item The student chooses to propose their own project.
   \item The system shows the process for student-initiated projects, the
     proposal template, and guidance on appropriate scope.
-  \item The team fills in the template. The team may name a prospective supervisor they have
-    already contacted.
-  \item The team submits the proposal.
-  \item The system notifies the instructor and, if one was named, the prospective supervisor.
-  \item The proposal proceeds through the review process
-    (see \ucref{UC_ReviewProposal}).
+  \item The student fills in the template. The student may name a supervisor they have already contacted.
+  \item The student submits the proposal; the system sets the status ``Proposal submitted'' and notifies the instructor.
+  \item The instructor reviews it (see \ucref{UC_ReviewProposal}). If approved, the project becomes ``Listed'' and is
+  visible to students, TAs, instructors, and verified supervisors.
+  \item When the proposing student is on a team, the listed project is linked to that team, which enters the
+  lifecycle at ``Ready to submit'' with no slot reserved.
 \end{enumerate}
 
 \textbf{Alternative Flows}
 \begin{itemize}
-   \item 3a. The team has no supervisor: the proposal is published to the list of student-proposed
-    projects, where supervisors can view it and start a comment thread with the team. The system
-    does not recommend supervisors to the team.
-  \item 5a. The named supervisor declines: the team is notified and may name another supervisor
-    or publish the proposal to the student-proposed list.
+   \item 3a. The student names no supervisor: none is required, and the system recommends none.
 \end{itemize}
 
 \textbf{Postconditions}
 \begin{itemize}
-  \item The proposal exists with the status ``submitted'' and is linked to
-    the team.
+  \item The proposal exists with proposer type student and is linked to the proposing student's team
+  once that student is on one.
 \end{itemize}
 
   \textbf{Related Requirements:} \idref{SR_StudentProposals},
@@ -1338,8 +1344,8 @@ Instructor (Dr. Reyes), Teaching Assistant
 \textbf{Main Success Scenario}
 \begin{enumerate}
   \item The instructor opens the team composition view.
-  \item The system checks the data (e.g., every student is in exactly one
-    team, every team has a project and a supervisor).
+  \item The system checks the data (e.g. every student is in exactly one team, every team has a project,
+  and every team on a supervisor-proposed project has that supervisor).
   \item The system shows the result and any issues.
   \item The instructor exports the validated team composition data.
 \end{enumerate}
@@ -1373,12 +1379,13 @@ Instructor (Dr. Reyes), Teaching Assistant
 
 \textbf{Main Success Scenario}
 \begin{enumerate}
-  \item The instructor opens the project list and filters for ``Closed'' projects with no approved
-    team (unselected projects).
+  \item The instructor opens the project list and filters for ``Closed'' supervisor-proposed projects with no approved
+    team.
   \item The system lists those projects with their supervisors and contact
     details.
-  \item The instructor selects the projects and sends a message (e.g., a
-    thank-you) to their supervisors.
+  \item The system generates one draft message per supervisor, listing that supervisor's unselected projects,
+  from the course's message template.
+  \item The instructor edits the drafts and sends them with one action. The system sends nothing automatically.
 \end{enumerate}
 
 \textbf{Alternative Flows}
@@ -1393,8 +1400,7 @@ Instructor (Dr. Reyes), Teaching Assistant
     with their supervisors.
 \end{itemize}
 
-  \textbf{Related Requirements:} \idref{SR_UnselectedProjects},
-  \idref{SR_ProjectStatus}
+  \textbf{Related Requirements:} \idref{SR_UnselectedProjects}, \idref{FR_UnselectedMessages}, \idref{SR_ProjectStatus}
 
 % ---------------- UC 10 ----------------
 \refstepcounter{ucnum} \label{UC_ViewTimelines}
@@ -1480,13 +1486,12 @@ Any stakeholder (Priya, Marcus, Dr. Malik, Dr. Reyes)
 
 \textbf{Primary Actor}
 
-Student (Priya), Instructor (Dr. Reyes), TA
+Student (Priya), Reviewer (Instructor, or TA when enabled)
 
 \textbf{Preconditions}
 \begin{itemize}
   \item A team has been formed.
-  \item The team and supervisor have both accepted (team-project status ``Agreed''), on a
-    listed project or a student-initiated one.
+  \item The team-project status is ``Ready to Submit''
 \end{itemize}
 
 \textbf{Main Success Scenario}
@@ -1500,9 +1505,9 @@ Student (Priya), Instructor (Dr. Reyes), TA
   \item The system runs automated checks (e.g., all required fields and
     documents are present, the repository exists and is set up correctly, the
     instructor is added as a collaborator, every member is on exactly one team).
-  \item The system forwards the submission, with the results of the checks, to the instructor and TA; the
+  \item The system forwards the submission, with check results and, if enabled, an AI summary, to the reviewer. The
     status becomes ``Team project under review''.
-  \item The instructor or TA review the submission and approves it.
+  \item The reviewer review the submission and approves it.
   \item The system changes the team's status to ``Approved'' and notifies the team and
     supervisor.
 \end{enumerate}
@@ -1513,13 +1518,14 @@ Student (Priya), Instructor (Dr. Reyes), TA
     is missing or invalid, with standard guidance for fixing it, and does not
     forward the submission to the instructor until the issues are fixed. This
     replaces the repetitive comments the instructor writes today.
+  \item 6a. An AI summary flags a document or reason as possibly irrelevant:
+    the flag is shown to the reviewer and does not block submission.
   \item 7a. The reviewer finds problems the checks cannot catch (e.g., scope
     is too small): the reviewer writes feedback and requests revision. The system sets the status to
     ``Team project changes requested'' and notifies the team, who can
     respond and resubmit (status ``Team project submitted''). The flow returns to step 5.
   \item 7b. The reviewer rejects the submission with a reason: the system sets the status to
-    ``Team project rejected'', releases the team's slot (a ``Full'' project becomes ``Open''), and
-    notifies the team and supervisor.
+    ``Team project rejected'', releases the team's slot (a ``Full'' project becomes ``Open'') if supervisor-proposed project, and notifies the team and supervisor.
 \end{itemize}
 
 \textbf{Postconditions}
@@ -1548,19 +1554,20 @@ Instructor (Dr. Reyes), Teaching Assistant
 
 \textbf{Main Success Scenario}
 \begin{enumerate}
-  \item The actor chooses to import the course's enrollment list from Avenue to Learn.
-  \item The system retrieves the list of enrolled students.
-  \item The system shows a preview listing the students to be added, the students already present, and any students
-    on the platform who are no longer in the list.
+  \item The actor uploads the enrollment file exported from Avenue to Learn.
+  \item The system reads the file, removing the leading ``\#'' from each value, and validates it.
+  \item The system shows a preview listing students to be added, students already present,
+  and any enrolled students no longer in the file.
   \item The actor reviews the preview and confirms the import.
-  \item The system adds the new students to the course and records the time of the import.
-  \item The system shows the enrolled students who are not yet on a team.
+  \item The system records the enrollment list, matches registered accounts to it by MacID,
+  and flags accounts that do not match (see \rref{FR_FlagAccounts}).
+  \item The system shows the enrolled students who are not yet on a team,
+  including those who have not registered onto \projname{}
 \end{enumerate}
 
 \textbf{Alternative Flows}
 \begin{itemize}
-  \item 2a. Avenue is unavailable, the course has no Avenue site, or the retrieval fails: the system leaves the
-    existing enrollment unchanged, tells the actor, and offers file upload.
+  \item 2a. The file is malformed: the system rejects the rows with errors, leaves enrollment unchanged, and tells the actor.
   \item 3a. A student on a team is no longer in the list: the system flags the student for the actor's review and does
     not remove the student from the team.
   \item 4a. The actor needs to add a student who is not in the list (e.g., a student who joins late): the actor adds
@@ -1573,6 +1580,33 @@ Instructor (Dr. Reyes), Teaching Assistant
 \end{itemize}
 
   \textbf{Related Requirements:} \idref{SR_Enrollment}, \idref{SR_TeamValidity}, \idref{SR_ReduceAdmin}
+
+% ---------------- UC 14 ----------------
+  \refstepcounter{ucnum} \label{UC_Register}
+  \subsection{UC\_Register: Register an Account}
+
+  \textbf{Primary Actor}
+
+  Any user.
+
+  \textbf{Preconditions}
+  \begin{itemize}
+    \item Courses have been populated on \projname{}
+  \end{itemize}
+
+  \textbf{Main Success Scenario}
+  \begin{enumerate}
+    \item The user enters an email address and password.
+    \item The system sends a verification email. The user follows its link.
+    \item If the address is not mcmaster.ca, the system registers the user as a supervisor.
+    \item If it is mcmaster.ca, the user chooses student or supervisor; a student also chooses their course.
+    \item The system creates the account.
+  \end{enumerate}
+
+  \textbf{Postconditions} A verified account exists.
+  A student is ``Unconfirmed'' until an enrollment list import matches their MacID.
+
+  \textbf{Related Requirements:} \idref{SR_SelfRegistration}, \idref{SR_SupervisorAccess}
 
 
 % ==============================================================
@@ -1589,22 +1623,40 @@ Instructor (Dr. Reyes), Teaching Assistant
   \noindent \begin{itemize}
 
                 % ---------- Project Proposal ----------
-              \item[]\reqitem{reqnum}{FR_SupervisorProposal} The system shall allow supervisors to create and submit project proposals using a structured template including a title, problem statement/background, objectives, skills/requirements, team deliverables, project impact, supervisor capacity details, level of current completion, hardware/non-hardware, industry, information regarding confidentiality and IP concerns, and additional project terms.
-              \rationale{Standardizing proposals reduces inconsistencies in project descriptions helping sudents understand exactly what the project is about and allowing supervisors to clearly highlight their expections.}
-              \fitcrit{Supervisors can successfully fill out the defined fields with the appropriate information and submit a proposal for review.}
+              \item[]\reqitem{reqnum}{FR_SupervisorProposal} The system shall allow supervisors to create and submit project
+              proposals using the course's proposal template, whose default fields are given in
+              Table~\ref{tab:ProposalTemplate}.
+              \rationale{Standardizing proposals helps students understand projects and supervisors state expectations.}
+              \fitcrit{A supervisor can fill in the template's fields and submit a proposal for review.}
+
+              \item[]\reqitem{reqnum}{FR_StudentProposal} The system shall allow a student to create and submit a
+              project proposal using the same template (Table~\ref{tab:ProposalTemplate}), shall list it as a
+              student-proposed project only after instructor approval, and shall not require a supervisor,
+              supervisor capacity, or supervisor acceptance.
+              \rationale{Students need a documented way to propose their own project, and the instructor must screen ideas before they are visible.}
+              \fitcrit{A submitted student proposal is invisible to others until the instructor lists it, and can proceed without a supervisor.}
+
+              \item[]\reqitem{reqnum}{FR_ReviewProposal} The system shall allow instructors to review project proposals
+              from supervisors and students and approve, request changes to, or reject them.
+              Approving a supervisor's proposal verifies that supervisor (\rref{FR_SupervisorVerification}).
+              \rationale{Instructors must verify that a project is sufficient for a senior capstone.}
+              \fitcrit{An instructor can approve, reject, or request changes; approved supervisor proposals become Open and approved student proposals become Listed.}
 
               \item[]\reqitem{reqnum}{FR_ProposalOptionalFields} The system shall distinguish required project proposal fields from optional ones preventing submissions if any required fields are not sufficiently filled.
               \rationale{Keeping most fields optional would prevent supervisors from being discouraged to propose a project idea if they lack some details regarding the scope of their project. A projec that lacks a detailed scope can still be a good idea.}
               \fitcrit{The system prevents stakeholders from submitting projects where mandatory fields are not sufficiently filled but submits a project that has mandatory fields filled even if some optional fields are missing.}
 
-              \item[]\reqitem{reqnum}{FR_StudentProposal} The system shall allow student teams to create and publish a project proposal in a separate student-proposed project list using a structured template including the title, problem statement/background, and proposed solution/methodology.
-              \rationale{Students need a dcumented way to present their own project ideas if they choose not to select from the list of ideas from supervisors.}
-              \fitcrit{A student team can successfully create a project proposal, fill out the defined fields with the above information, and the proposal appears in a student-proposed project list.}
+              \item[]\reqitem{reqnum}{FR_InstructorEditProposal} The system shall allow instructors to edit the fields
+              of a supervisor-proposed project while it is in Proposal submitted, shall record the edit, and
+              shall notify the supervisor of the changed fields. Instructors shall not edit student-proposed projects.
+              \rationale{Small wording fixes should not require a round trip with busy supervisors.}
+              \fitcrit{An instructor edit leaves the status unchanged, is in the audit log, and triggers a notification.}
 
-              \item[]\reqitem{reqnum}{FR_ReviewProposal} The system shall allow instructors to review project proposals submitted by supervisors and approve, request, or provide feedback and request changes.
-              Approving a proposal submitted by an unverified external supervisor verifies that supervisor (\rref{FR_ExternalSupervisorVerification}).
-              \rationale{Instructors need to verify that the proposed project is sufficient for a Senior-level capstone project and that the details provided are sufficiet for an understanding of the project.}
-              \fitcrit{A instructor can access a project proposal then accept, reject, or request changes successfully. Rejection or change requests are sent back to the supervisor for revision while accepted projects are included in the student project catalog.}
+              \item[]\reqitem{reqnum}{FR_ConfigureTemplates} The system shall allow instructors to configure the fields
+              of the proposal template and the team project submission template, including which are required,
+              with the defaults in Tables~\ref{tab:ProposalTemplate} and~\ref{tab:SubmissionTemplate}.
+              \rationale{SE, CS, and TRON use different fields.}
+              \fitcrit{An instructor can add, remove, and mark fields required; the forms and the checks follow the configuration.}
 
               % ---------- Project Catalog ----------
               \item[]\reqitem{reqnum}{FR_ViewApprovedProjects} The system shall provide a centralized catalog
@@ -1613,11 +1665,12 @@ Instructor (Dr. Reyes), Teaching Assistant
               \fitcrit{Users can view all the projects that were approved by the professor, search by title or keywords, and filter by the varying project fields. The filter and search options should also only return the relevant projects.}
 
               \item[]\reqitem{reqnum}{FR_ViewProjectStatus} The system shall display the current availability status of each project in the catalog (open or full) and the maximum number of teams it can take. See Figure~\ref{fig:lifecycle}.
+              Student-proposed projects show ``Listed'' and have no capacity or availability.
               \rationale{It is critical for students and supervisors to have clear visibility which projects are still available for selection. This gives students the ability to still request available projects if they have been rejected from others and supervisors to properly advertise their status.}
               \fitcrit{Each project in the catalog clearly displays the availability status and the supervisor capacity. Even if labels are not updated in real-time, the core application should respond to user actions appropriately based on status (i.e. taken projects cannot be requested).}
 
               % ---------- Student Profile ----------
-              \item[]\reqitem{reqnum}{FR_StudentProfile} The system shall allow students to create and update their profiles providing background information including bio, program, interests, project preferences, skills, experience, work style, and LinkedIn that are viewable by students, TAs, instructors, and approved supervisors.
+              \item[]\reqitem{reqnum}{FR_StudentProfile} The system shall allow students to create and update their profiles providing background information including bio, interests, project preferences, skills, experience, work style, and LinkedIn that are viewable by students, TAs, instructors, and the supervisors of the projects the student applies to.
               \rationale{Informative profiles allows students to discover other students with similar skills and interests when forming teams. It also allows supervisors to briefly evaluate interested students before interviewing them.}
               \fitcrit{Students can create, save, update, and visit their profiles. These profiles should also be viewable by other students and supervisors.}
 
@@ -1635,7 +1688,7 @@ Instructor (Dr. Reyes), Teaching Assistant
               \rationale{Students who do not have a team or simply want to join a team instead of creating one will have a catalog of other teams and other students seeking others with similar interests.}
               \fitcrit{A student can indicate whether they are looking for a team and they can discover other teams/students looking for additional members.}
 
-              \item[]\reqitem{reqnum}{FR_TeamProfile} The system shall allow student teams to create and update a shared team profile including the member bios, collective skills, project interests, goals, and work style that are viewable by all users within the course.
+              \item[]\reqitem{reqnum}{FR_TeamProfile} The system shall allow student teams to create and update a shared team profile including the member bios, collective skills, project interests, goals, and work style that are viewable by students, TAs, instructors, and the supervisors of the projects the student applies to.
               \rationale{Team profiles help supervisors evaluate the overal team's interests and whether the team's goals and skills align with the project in a consolidated way without having to go through each team member's profile.}
               \fitcrit{Authorized team members can create and modify their team profile based on their team members' profiles. Other users can view these profiles.}
 
@@ -1644,15 +1697,27 @@ Instructor (Dr. Reyes), Teaching Assistant
               \fitcrit{Students can receive teammate and project recommendations after their profile is complete based on highest similarities.}
 
               % ---------- Project Applications & Communication ----------
-              \item[]\reqitem{reqnum}{FR_ProjectInterest} The system shall allow student teams to express interest in a supervisor-proposed project.
+              \item[]\reqitem{reqnum}{FR_ProjectInterest} The system shall allow student teams to express interest in an Open supervisor-proposed project.
+              Student-proposed projects cannot be applied to.
               \rationale{A centralized application process allows supervisors to identify interested teams and communicate without relying on back-and-forth email chains.}
               \fitcrit{A student can submit an application expressing their interest to the project that can be reviewed by the supervisor.}
 
               \item[]\reqitem{reqnum}{FR_DeclineTeam} The system shall allow supervisors to accept or decline requests from student teams to work on their proposed projects, and record when both parties agree to the working arrangement. See Figure~\ref{fig:lifecycle}
               Decline decisions shall be communicated using respectful message templates with an optional reason, and the system shall not publish rankings of students or teams.
               \rationale{This reduces confusion by explicitely recording when both parties have understood each other's terms and have formally agreed to work with each other.}
-              \fitcrit{The supervisor can accept or decline an application. Only after supervisor acceptance can the team accept the working arrangement, changing its status from Supervisor Accepts to Agreed. Teams may discuss an application or withdraw before accepting.}
+              \fitcrit{The supervisor can accept or decline an application. Only after supervisor acceptance can the team accept the working arrangement, changing its status from Supervisor Accepts to Ready to Submit. Teams may discuss an application or withdraw before accepting.}
 
+              \item[]\reqitem{reqnum}{FR_WithdrawOnFull} When a supervisor-proposed project becomes Full,
+              the system shall move every team still in Applied to Declined or withdrawn with reason project full
+              and notify those teams, and shall notify them again if the project becomes Open.
+              \rationale{Applications use no slot, and a team can only apply while a project is Open.}
+              \fitcrit{When the last slot is reserved the remaining Applied teams are withdrawn and notified.}
+
+              \item[]\reqitem{reqnum}{FR_ReopenApplication} The system shall allow a team whose application
+              ended as team withdrew or project full to reopen it, returning it to Applied, while the project is Open.
+              A team declined by the supervisor or dissolved after approval shall not be able to reopen.
+              \rationale{Capacity can free up, and teams should not have to start over.}
+              \fitcrit{A withdrawn team can reopen only while the project is Open and not after a supervisor decline.}
               % Explicit requirement to amend an agreement?
 
               \item[]\reqitem{reqnum}{FR_ProjectThreads} The system shall allow any authorized users to create and reply to threads associated with their own project proposals, student team formations, and project applications. For TAs and Professors, that will be any projects in their scope.
@@ -1669,22 +1734,38 @@ Instructor (Dr. Reyes), Teaching Assistant
               \rationale{A centralized submission allows students to provide all capstone project related details for instructors to approve without relying on external tools.}
               \fitcrit{Student teams can submit their project and team information through in-platform approval process that can be reviewed by instructors.}
 
-              \item[]\reqitem{reqnum}{FR_ApprovalResponse} The system shall allow course instructors and TAs to approve, reject, or request modifications with feedback to submitted team-project applications when in-platform approval is enabled.
-              \rationale{Instructors and TAs must have the final say on team project approval}
-              \fitcrit{An instructor or TA can select an approval decision for the submitted team-project and provide feedback to improve project descriptions or identify missing items.}
+              \item[]\reqitem{reqnum}{FR_ApprovalResponse} The system shall allow reviewers to approve, reject, or request modifications with feedback to submitted team-project applications when in-platform approval is enabled.
+              \rationale{Reviewers must have the final say on team project approval}
+              \fitcrit{A reviewer can select an approval decision for the submitted team-project and provide feedback to improve project descriptions or identify missing items.}
 
-              \item[]\reqitem{reqnum}{FR_ExternalApproval} The system shall support recording capstone project and team approvals either manually by instructors or TAs associated with the project or automatically through an adapter.
-              For approvals synchronized through an adapter, the system shall show the time of the last successful synchronization and flag a failed one.
-              \rationale{Different capstone courses have different approval systems that they would prefer to keep in place so the system must account for this.}
-              \fitcrit{For courses without integration adapter, either the TA or the instructor can manually update the status of the project as approved. If there is an adapter available, the system will automatically synchronize and update the approval status based on the information recieved from the external system.}
+              \item[]\reqitem{reqnum}{FR_ExternalApproval} The system shall support recording team project approvals by the instructor,
+              or by a TA when enabled, in courses that carry out approval outside the platform.
+              \rationale{Courses such as TRON approve through their own process.}
+              \fitcrit{In an external-mode course the instructor can set a team's status to Approved without the in-platform review.}
 
-              \item[]\reqitem{reqnum}{FR_ApprovalPreflightValidate} The system shall validate submissions before sending them to instructors to ensure project information is complete, the project is available, the team does not already have another approved project, and the submission adheres to course-specific requirements.
-              \rationale{To reduce instructor workload, repeated feadback and routine checks based on course constriaints should be done automatically.}
-              \fitcrit{The system will prevent project submissions if any of the requirements above are not met, otherwise, the project can be submitted.}
+              \item[]\reqitem{reqnum}{FR_ApprovalPreflightValidate} The system shall, before accepting a submission,
+              check that every field the instructor marked required is filled in, that the project is available, that
+              the team has no other approved project, and that team membership is valid.
+              Items the system cannot verify, such as repository setup, shall be confirmed by the team as attestations.
+              \rationale{Routine presence checks should not consume instructor time, and the platform does not integrate with the repository host.}
+              \fitcrit{A submission with a missing required field is rejected with a message; otherwise it can be submitted.}
 
               \item[]\reqitem{reqnum}{FR_ApprovalRevision} The system shall allow users to submit changes to previously approved team and project information that will still require the instructor to review before confirming. See Figure~\ref{fig:lifecycle}.
               \rationale{Details about projects may change later and require updates.}
               \fitcrit{Student teams can propose changes to approved project or team record. The orginal approval remains in effect until the instructor accepts the new changes.}
+
+              \item[]\reqitem{reqnum}{FR_TAApprovalSetting} The system shall provide a course setting, off by default,
+              that allows TAs to approve, request changes to, reject, and record outcomes of team project submissions.
+              TAs shall never take part in project proposal approval.
+              \rationale{TAs generally do not take part in team project approval.}
+              \fitcrit{With the setting off, a TA cannot make approval decisions; with it on, a TA can.}
+
+              \item[]\reqitem{reqnum}{FR_AIReviewSummary} (Optional) Where the instructor enables it, the system
+              shall attach an AI-generated summary to a submission for the reviewer, covering whether named documents
+              and stated reasons appear relevant. The summary shall be labelled as AI-generated,
+              shall not block submission, and shall not approve or reject.
+              \rationale{Instructors want help judging relevance but keep the decision.}
+              \fitcrit{The summary appears for the reviewer when enabled; a submission is never blocked or decided by it.}
 
               % ---------- Course Coordination and Admin ---------
               \item[]\reqitem{reqnum}{FR_DisableFeatures} The system shall allow course instructors to configure the platform features including team formation, project approvals, and project proposals rules by disabling any undesired features for their course.
@@ -1711,30 +1792,69 @@ Instructor (Dr. Reyes), Teaching Assistant
               \rationale{Automated reports reduce manual administrative work for Instructors and TAs if they want to obtain accurate course-wide records through compiled documentation.}
               \fitcrit{An authorized instructor or TA can generate and download reports containing selected admin records reflecting approved projects, team compositions, project selections, and supervisor information.}
 
+              \item[]\reqitem{reqnum}{FR_UnselectedMessages} The system shall generate, for each supervisor with
+              unselected projects, a draft message from an instructor-editable template, and shall send it only
+              when the instructor chooses to. Student-proposed projects shall be excluded.
+              \rationale{The instructor wants to thank supervisors without the system sending anything unreviewed.}
+              \fitcrit{Drafts are produced after Closed, can be edited, and nothing is sent until the instructor acts.}
+
+              \item[]\reqitem{reqnum}{FR_IPChecklist} When a project's IP answer is Maybe or Yes, the system shall
+              give the project's page links to the IP guidelines and agreement templates, and shall add an IP
+              agreement item with an instructor-configurable deadline to the checklist of each team member,
+              the supervisor, and the instructor, notifying each of them.
+              Each user marks their own item. The system shall not store signed documents,
+              and the item shall not block approval.
+              \rationale{Notifications and checklists encourage completion without the platform handling signed agreements.}
+              \fitcrit{Each party receives the item and notification; marking it complete updates only that user's checklist.}
+
               % ---------- Authentication and User Management ---------
-              \item[]\reqitem{reqnum}{FR_MacSSO} The system shall allow users to authenticate via McMaster Single Sign-On (SSO) for McMaster students and staff or another trusted authentication system for external supervisors before accessing any other services.
-              \rationale{This allows the platform to uphold its security when handling sensitive information and that the account is accessed by the intended individual.}
-              \fitcrit{A user can sign in using an available identify provider and access the functions available to them.}
+              \item[]\reqitem{reqnum}{FR_Register} The system shall allow a user to register with an email address and password, and shall assign the supervisor role to a user with a non-mcmaster.ca address.
+              A user with a mcmaster.ca address shall choose the student or supervisor role, and a student shall also choose their course.
+              \rationale{McMaster SSO is most likely unavailable, and McMaster users must be differentiated from outside supervisors.}
+              \fitcrit{A mcmaster.ca user is offered student and supervisor and a non-McMaster user is not offered student; the chosen course is recorded.}
+
+              \item[]\reqitem{reqnum}{FR_VerifyEmail} The system shall require a user to verify control of their email address before the account can access any data.
+              \rationale{The email domain is the basis for treating a user as a McMaster user, so it is trusted only once proven.}
+              \fitcrit{An unverified account cannot sign in; following the emailed link activates it.}
+
+              \item[]\reqitem{reqnum}{FR_SignIn} The system shall authenticate users with their email and password and shall allow a user to reset a forgotten password through their verified email.
+              \rationale{All users, with or without a McMaster account, need a single way to sign in.}
+              \fitcrit{A user signs in with valid credentials, is refused with invalid ones, and can reset the password by email.}
+
+              \item[]\reqitem{reqnum}{FR_FlagAccounts} When an enrollment list is imported, the system shall match accounts to it by MacID (the part of a mcmaster.ca address before the @)
+              and shall flag, for instructor review, student accounts not found in their chosen course's enrollment list, student accounts found in a different course,
+              and supervisor accounts whose MacID is in a enrollment list. Matching student accounts become enrolled.
+              Flagging shall not change the account's access.
+              \rationale{Roles are self-selected, so mismatches are detected afterwards rather than prevented.}
+              \fitcrit{After an import, each mismatch case appears in a flagged list and matching students become ``Enrolled''.}
 
               \item[]\reqitem{reqnum}{FR_AuthorizationRBAC} The system shall restrict access to system functionality and information according to the user's role and course permissions.
-              Users whose role cannot be determined shall have no access to course data.
-              Users who sign in through the external provider shall have only the access given in \rref{FR_ExternalSupervisorScope}.
+              Unverified supervisors shall have only the access given in \rref{FR_SupervisorScope}.
               \rationale{Different stakeholders (Students, TAs, Instructors, and Supervisors) have different roles in the platform so access restrictions are critical to prevent unauthorized access when it comes to viewing and modifying content. An example is that teams should only have access to modify only their team's approved project details. An Instructor can modify any project's details.}
               \fitcrit{Users are only able to access information and perform actions permitted by their assigned roles and scope.}
 
-              \item[]\reqitem{reqnum}{FR_UpdateRoles} The system shall allow authorized administrators to manage users' course association and assigned roles.
-              \rationale{Different capstone courses involve different participants, and access permissions must reflect each users' responsibilities.}
-              \fitcrit{An authorized administrator can view and update a user's course association and permitted course role.}
+              \item[]\reqitem{reqnum}{FR_UpdateRoles} The system shall allow instructors to grant the TA role and to add or remove students
+              and supervisors in their courses, and shall allow only administrators to grant the instructor and administrator roles.
+              \rationale{Instructors manage their own course staff, but privilege escalation to instructor is restricted.}
+              \fitcrit{An instructor can grant TA but not instructor; an administrator can grant instructor.}
 
-              \item[]\reqitem{reqnum}{FR_ExternalSupervisorVerification} The system shall give every user who signs in through the external authentication provider the external supervisor role in the unverified state, and shall change an external supervisor to verified only when an instructor approves a project proposal that the external supervisor submitted. Approval of any other proposal (including a student proposal that names the external supervisor), a request for changes, or a rejection shall not verify them. A later withdrawal of the approved proposal shall not undo verification, and an instructor may reverse it by changing the user's role (\rref{FR_UpdateRoles}).
-              \rationale{An external identity provider accepts anyone, so signing in does not show that a person is an industry sponsor. An instructor's review of a real project proposal is the check that the person is a genuine sponsor.}
-              \fitcrit{A new external sign-in is unverified and cannot read student profiles. After an instructor approves a proposal that the account submitted, it can read them. Approval of a student proposal naming the account does not change its state.}
+              \item[]\reqitem{reqnum}{FR_SupervisorVerification} The system shall register every supervisor, internal or
+              external, as unverified, and shall change a supervisor to verified only when an instructor approves a
+              project proposal that the supervisor submitted. Approval of any other proposal, a request for changes,
+              or a rejection shall not verify them. A later withdrawal of the approved proposal shall not undo verification,
+              and an instructor may reverse it by changing the user's role (\rref{FR_UpdateRoles}).
+              \rationale{Self-selected supervisor accounts are unproven; an instructor's review of a real proposal is the check that the person is a genuine supervisor.}
+              \fitcrit{A new supervisor account is unverified. After an instructor approves its proposal it is verified.}
 
-              \item[]\reqitem{reqnum}{FR_ExternalSupervisorScope} The system shall limit an external supervisor to the access in Table~\ref{tab:ExternalAccess}. An unverified external supervisor can read course reference material (including past project examples), the proposal template, and their own proposals with the threads on them. A verified external supervisor can additionally read student and team profiles, student-proposed projects, and the applications to their own projects. A request for any other supervisor's proposal or project shall be answered as if the record does not exist, and no catalog, search result, count, status, or notification shall reveal it.
-              \rationale{Industry project ideas are confidential, while student profiles hold information comparable to a public professional profile. Student information should still not be available to anyone who can sign in.}
-              \fitcrit{For each read channel in \dprref{DPR_VisibilityMatrix}, an external supervisor requesting another sponsor's project receives a not-found response and sees no trace of it in lists, searches, counts, or emails. An unverified external supervisor requesting a student profile or a student-proposed project is denied.}
+              \item[]\reqitem{reqnum}{FR_SupervisorScope} The system shall limit supervisors to the access in Table~\ref{tab:SupervisorAccess}.
+              An unverified supervisor can read course reference material, the proposal template, and their own proposals with their threads.
+              A verified supervisor can additionally read all listed supervisor-proposed projects, student-proposed projects, and the
+              profiles of teams that applied to their own projects.
+              No supervisor can read other student or team profiles, or other supervisors' unlisted proposals.
+              \rationale{Student profiles should be visible only to the supervisor a team is applying to, and unlisted proposals are confidential.}
+              \fitcrit{An unverified supervisor requesting a listed project, a student-proposed project, or a profile is denied; a verified supervisor can read an applying team's profile but not another team's.}
 
-              \item[]\reqitem{reqnum}{FR_LogExternalErrors} The system shall log all errors caused by external providers and notify university IT professionals and/or course instructors when they are detected.
+              \item[]\reqitem{reqnum}{FR_LogExternalErrors} The system shall log all errors caused by external providers such as the email service, and notify university IT professionals and/or course instructors when they are detected.
               \rationale{External providers may cause service disruptions and knowing when disruptions happen allows measuring their impact (missed deadlines, for example).}
               \fitcrit{An authorized administrator can read a log displaying external provider errors exclusively.}
 
@@ -1751,26 +1871,31 @@ Instructor (Dr. Reyes), Teaching Assistant
               \rationale{Lost notifications mean that users are not alerted of potentially time-sensitive matters and this can result in missed deadlines and loss of time.}
               \fitcrit{The system being abruptly closed before being able to send a notification sends it after starting back up.}
 
-              \item[]\reqitem{reqnum}{FR_ReverifyUsers} The system shall re-verify the user before: (1) changing credentials, email, or linked authentication; (2) deleting a proposal, project, profile, thread, or account; (3) changing a user's role or course association; (4) a supervisor or team accepting an agreement; (5) leaving or dissolving a team; (6) a final instructor or TA approval or rejection; (7) confirming an enrollment import or changing course rules or the approval mode.
-              Re-verification must include at least one of: re-entering credentials, entering an email code, responding to an MFA challenge, and/or responding to an SSO challenge.
+              \item[]\reqitem{reqnum}{FR_ReverifyUsers} The system shall re-verify the user before: (1) changing login credentials; (2) deleting a proposal, project, profile, thread, or account; (3) changing a user's role or course association; (4) a supervisor or team accepting an agreement; (5) leaving or dissolving a team; (6) a final instructor or TA approval or rejection; (7) confirming an enrollment import or changing course rules or the approval mode.
+              Re-verification must include at least one of: re-entering credentials, entering an email code, and/or responding to an MFA challenge.
               \rationale{Sessions may get stolen or unsecured devices may get compromised. Actions which are difficult to undo should be protected to ensure the actual account holder is performing the action.}
               \fitcrit{The system prompts user to re-enter credentials after requesting to delete a project they proposed.}
 
               % ---------- Enrollment and TA Roles ---------
-              \item[]\reqitem{reqnum}{FR_ImportEnrollment} The system shall allow instructors and TAs to import a course's enrollment list from Avenue to Learn, show a preview of the students to be added and the differences from the current list, and apply the import only after the user confirms it.
-              The system shall check imported entries for duplicates and malformed identifiers and show any problems in the preview before the import can be confirmed.
-              \rationale{Populating a course with its students by hand is time consuming, and an unchecked import could wrongly add or exclude students.}
-              \fitcrit{An instructor or TA can import an enrollment list and see a preview. No change is applied to the course until the user confirms.}
+              \item[]\reqitem{reqnum}{FR_ImportEnrollment} The system shall allow instructors and TAs to
+              upload the Avenue enrollment list for a course, show a preview of the students to be added and the
+              differences from the current list, and apply the import only after the user confirms it.
+              The system shall remove the leading ``\#'' from values, and shall check entries for duplicates
+              and malformed identifiers, showing problems in the preview.
+              \rationale{Entering students by hand is time-consuming, and an unchecked import could wrongly add or exclude students.}
+              \fitcrit{A valid enrollment list file produces a preview, and nothing changes until it is confirmed.}
 
-              \item[]\reqitem{reqnum}{FR_UpdateEnrollment} The system shall allow instructors and TAs to add students to a course from an uploaded file or by manual entry, including students who join after the initial import.
-              \rationale{Having an Avenue site is optional, Avenue may be unavailable, and students sometimes join a course late.}
-              \fitcrit{In a course with no Avenue site, the enrollment list can be populated from a file or manually. A student can be added manually after an import.}
+              \item[]\reqitem{reqnum}{FR_UpdateEnrollment} The system shall allow instructors and TAs to add students
+              manually, including students who join after the initial import.
+              \rationale{Students sometimes join late.}
+              \fitcrit{A student can be added manually after an import.}
 
-              \item[]\reqitem{reqnum}{FR_EnrollmentDiscrepency} The system shall flag students who are in the course but absent from the latest enrollment list, and shall not remove them from the course or a team until an instructor or TA confirms.
+              \item[]\reqitem{reqnum}{FR_EnrollmentDiscrepency} The system shall show accounts flagged under \rref{FR_FlagAccounts}, and shall not remove them from the course or a team until an instructor or TA confirms.
               \rationale{Removing students automatically could leave a team undersized or invalid in the middle of approval.}
               \fitcrit{A student absent from the latest import is listed for review and remains on their team until course staff confirm the removal.}
 
-              \item[]\reqitem{reqnum}{FR_NeedsGroup} The system shall show instructors and TAs the enrolled students who are not on a team.
+              \item[]\reqitem{reqnum}{FR_NeedsGroup} The system shall show instructors and TAs the
+              enrolled students who are not on a team, including students who have not registered.
               \rationale{Instructors currently compare the class list against team lists by hand to find and contact students without a team.}
               \fitcrit{The list contains exactly the enrolled students who are on no team, and it updates as teams change.}
 
@@ -1779,6 +1904,47 @@ Instructor (Dr. Reyes), Teaching Assistant
               \fitcrit{Course staff can assign a TA to a team. The team's members and supervisor see the assigned TA, or ``not yet assigned'' if there is none.}
 
   \end{itemize}
+
+A project's eligible courses are derived from the hardware field (hardware projects for TRON, non-hardware for SE and CS)
+and the instructor can override them. In the table below, R means required field and O means optional field.
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+  \hline \textbf{Field} & \textbf{Supervisor} & \textbf{Student} \\ \hline
+  Title & R & R \\ \hline
+  Organization (typed by the supervisor) & R & -- \\ \hline
+  Background / problem statement & R & R \\ \hline
+  Objectives & R & R \\ \hline
+  Expected impact & R & R \\ \hline
+  Current state of completion & R & R \\ \hline
+  Industry / field of study & R & R \\ \hline
+  Hardware involved (yes/no) & R & R \\ \hline
+  Confidentiality (yes/no, details) & R & R \\ \hline
+  IP involvement (No / Maybe / Yes, details) & R & R \\ \hline
+  Supervisor capacity (number of teams) & R & -- (one team) \\ \hline
+  Proposed solution / methodology & O & R \\ \hline
+  Required skills & O & O \\ \hline
+  Team deliverables & O & O \\ \hline
+  Additional notes or terms & O & O \\ \hline
+  Named supervisor & -- (the proposer) & O \\ \hline
+  \caption{Default proposal template for SE/CS/Tron courses} \label{tab:ProposalTemplate}
+\end{longtable}
+
+If team project approval happens in \projname{}, the following defaults will be used for the SE course.
+Advisory means the team and reviewer will receive AI-generated advice about the relevance of the provided value.
+\begin{longtable}{|p{5cm}|p{3cm}|p{5cm}|}
+  \hline \textbf{Field} & \textbf{Required} & \textbf{Check} \\ \hline
+  Team members & R & System checks presence (blocking) \\ \hline
+  Point of contact & R & System checks presence (blocking) \\ \hline
+  Project & R & System checks presence (blocking) \\ \hline
+  Supervisor & O & System checks presence and relevance both advisory \\ \hline
+  Repository URL & R & System checks presence (blocking) \\ \hline
+  Repository is private (yes/no) & R & System checks presence \\ \hline
+  Reason for private repository & R if private & System checks presence (blocking), relevance (advisory) \\ \hline
+  Custom documents (names/links) & R & System checks presence (blocking), relevance (advisory) \\ \hline
+  Stakeholders listed & R & System checks presence (blocking), relevance (advisory) \\ \hline
+  Instructor added as collaborator & R & Team attestation \\ \hline
+  \caption{Default submission template} \label{tab:SubmissionTemplate}
+\end{longtable}
 
   \plt{The requirements are given labels so that they can be referenced in other
   parts of the SRS.  The label names should be meaningful mnemonics, not numbers.}
@@ -1812,24 +1978,22 @@ Instructor (Dr. Reyes), Teaching Assistant
     they are able to propose projects themselves which students may work on.
     \item \textbf{Instructor (Child of User)}: Instructors are users who manage one or more capstone course(s) and provide
     feedback and resources to help students succeed in the course.
-    \item \textbf{TAs (Child of User)}: TAs assist instructors in course and team management, including approving team
-    projects, and may be assigned to teams.
+    \item \textbf{TAs (Child of User)}: TAs assist instructors in course and team management, and may be assigned to teams.
     \item \textbf{Administrator permission (\texttt{is\_admin} on an Instructor or TA)}: Lets the user manage users' course
     association and roles (\rref{FR_UpdateRoles}), read the external-provider error log (\rref{FR_LogExternalErrors}), and delete data
     per \dprref{DPR_AdministratorDeletionControl}. It is a permission, not a separate role.
     \item \textbf{Course}: A McMaster capstone course supported by Keystone (such as SE, CS, TRON) 
     and includes settings for a capstone course that enables features and implements team formation/
-    project selection rules. It contains member and enrollment information, including where the enrollment list comes
-    from.
-    \item \textbf{Student Profile}: Contains information about a student's background including bio, 
-    program, interests, project preferences, skills, experience, work style, and LinkedIn.
+    project selection rules. It contains member and enrollment information.
+    \item \textbf{Student Profile}: Contains information about a student's background including bio,
+    interests, project preferences, skills, experience, work style, and LinkedIn.
     \item \textbf{Team}: A groups of students participating in the same capstone project together.
     \item \textbf{Team Profile}: Contains the collective groups' member bios, collective skills, 
     project interests, goals, and work style.
     \item \textbf{Project}: A supervisor-proposed or student-proposed capstone project that can be 
     described using a title, problem statement/background, objectives, skills/requirements, team 
-    deliverables, project impact, supervisor capacity details, level of current completion, hardware or non-hardware, relevant course
-    (SE, TRON, CS), industry, information regarding confidentiality and IP concerns, and additional project terms. 
+    deliverables, project impact, supervisor capacity details, level of current completion, hardware or non-hardware, eligible courses,
+    industry, information regarding confidentiality and IP concerns, and additional project terms.
     \item \textbf{Project Application}: Records a student teams interest in supervisor's project including
     a decision from both parties.
     \item \textbf{Thread}: Discussion containing a post or replies associated with a project proposal, team formation,
@@ -1840,6 +2004,8 @@ Instructor (Dr. Reyes), Teaching Assistant
     \item \textbf{Course Resource}: Can be a course outline, timeline, guidelines, FAQ, past capstone
     example, or any other course related content that the instructor may post.
     \item \textbf{Audit Log}: A record of each user action, including who took it, what it was, which record it affected, and when (see \nfrref{NFR_AuditLog}).
+    \item \textbf{Enrollment Entry}: A row of an imported enrollment list (student number, MacID, name, email, course),
+    claimed by a matching registered student.
   \end{itemize}
 
   \subsection{Project and Team Status Lifecycle}\label{sec:lifecycle}
@@ -1850,18 +2016,24 @@ Instructor (Dr. Reyes), Teaching Assistant
   so a project with capacity greater than one has several). The states in the figure are the only allowed values of the project status and the team-project
   status in the data dictionary, and every other section uses these names exactly.
   \begin{itemize}
-    \item \textbf{Project status:} Draft, Proposal submitted, Proposal changes requested, Proposal
-    rejected, Proposal withdrawn, Open, Full, and Closed.
-    \item \textbf{Team-project status:} Applied, Supervisor Accepts,
-    Agreed, Team project submitted, Team project under review, Team project changes requested,
-    Team project rejected, Approved, Approved (change under review), and Declined or withdrawn.
+    \item \textbf{Project status:} Draft, Proposal submitted, Proposal changes requested, Proposal rejected,
+    Proposal withdrawn, Open, Listed, Full, and Closed.
+    \item \textbf{Team-project status:} Applied, Supervisor Accepts, Ready to submit, Team project submitted,
+    Team project under review, Team project changes requested, Team project rejected, Approved,
+    Approved (change under review), and Declined or withdrawn.
   \end{itemize}
-  A team's approval does not change the project's status. A listed project is Open or Full
-  depending only on capacity.
-  Selection follows \emph{Applied} $\rightarrow$ \emph{Supervisor Accepts}
-  $\rightarrow$ \emph{Agreed}. Applying expresses interest and allows discussion;
-  the supervisor's acceptance offers the team a reserved slot. The team then accepts
-  the working terms to establish mutual agreement. It cannot accept before the supervisor.
+
+  Supervisor-proposed projects follow \emph{Applied} $\rightarrow$ \emph{Supervisor Accepts} $\rightarrow$ \emph{Ready to submit}.
+  Student-proposed projects have one owning team and no capacity.
+  After instructor approval the project becomes \emph{Listed}, and when its proposing student is on a
+  team that team enters at \emph{Ready to submit} with no slot.
+  Slot reservation and the capacity rules apply only to supervisor-proposed projects.
+
+  \textbf{Reopening.} When a project becomes Full, teams still Applied move to Declined or withdrawn
+  (reason: project full). A team whose application ended as team withdrew or project full may reopen it
+  to Applied while the project is Open. Supervisor declines and team dissolution are final.
+  No application may reopen once the project is Closed, ending the application lifecycle.
+
   \phantomsection\hypertarget{FIG-Lifecycle}{}
   \begin{figure}[h!]
     \centering
@@ -1873,17 +2045,15 @@ Instructor (Dr. Reyes), Teaching Assistant
   slots reserved. A listed project is \emph{Open} while $R<C$ and \emph{Full} when $R=C$. A team's
   application does not use a slot. A slot is reserved when the
   supervisor accepts a team (the state \emph{Supervisor Accepts}), and $R$ increases by one.
-  Subsequent team acceptance changes the state to \emph{Agreed} without reserving another slot.
+  Subsequent team acceptance changes the state to \emph{Ready to Submit} without reserving another slot.
   A reserved slot is released, only if one was
   reserved, when that team is declined or withdraws, when its team project is rejected, or when it
   dissolves after approval. Releasing a slot, or raising $C$, makes a Full project Open. A project
   becomes \emph{Closed} when the selection period ends, whether it is Open or Full. A Closed project
-  with no approved team is \emph{unselected} (see \ucref{UC_FollowUpUnselected}).
+  with no approved team is \emph{unselected} (see \ucref{UC_FollowUpUnselected}). This applies to supervisor-proposed projects only.
 
   \textbf{Review.} Proposals and team projects are each reviewed by the course instructor, who can approve,
-  request changes (the proposer or team then resubmits), or reject. In \texttt{EXTERNAL} approval mode the instructor or TA records the outcome in \projname{} by hand. In
-  \texttt{INTEGRATED} mode an approval adapter reads the outcome from the external system. In both cases the platform
-  does not run the review (see \rref{FR_ExternalApproval}).
+  request changes (the proposer or team then resubmits), or reject. In \texttt{EXTERNAL} approval mode the instructor or TA records the outcome in \projname{} by hand.
 
   \textbf{Changes after approval.} A team may submit a change to an approved project. The team's status
   stays \emph{Approved} (shown as \emph{Approved, change under review}), and the original approval
@@ -1913,8 +2083,10 @@ Instructor (Dr. Reyes), Teaching Assistant
     Project & Project Application & 1 : N & A project may have many project applications but each application belongs to a single project.\\ \hline
     Project & Thread & 1 : N & A project may have many threads but each of those threads belongs to a single project.\\ \hline
     Project Application & Thread & 1 : 0..1 & An application has at most one discussion thread, created when the first post is made. Each such thread belongs to a single application.\\ \hline
-    Course & Project & 1 : N & Many projects belong to one course\\ \hline
+    Project & Course & N : M & A project can be eligible for more than one course. e.g. A non-hardware project is eligible for SE and CS.\\ \hline
     Course & Course Resource & 1 : N & A course may have many course resources\\ \hline
+    Course & Project Application & 1 : N & An application belongs to the course of its team. \\ \hline
+    Enrollment Entry & Course & N : 1 & An enrollment entry can only be for exactly one course.\\ \hline
     \caption{Entity Relationships} \label{tab:EntityRelationships}
   \end{longtable}
 
@@ -1949,20 +2121,20 @@ Instructor (Dr. Reyes), Teaching Assistant
       user\_id & ID & Unique ID for each user \\ \hline
       name & String & Full name of the user \\ \hline
       email & String & Email of the user \\ \hline
-      user\_name & String & MAC ID if signin through SSO or other Auth ID \\ \hline
+      user\_name & String & MAC ID if signin through @mcmaster.ca email or other Auth ID \\ \hline
       account\_status & Enum & Statuses such as ACTIVE, DISABLED, PENDING \\ \hline
       is\_admin & Boolean & True if the user holds the administrator permission (see Table~\ref{tab:DefinitionsAndAcronyms}). Only true for an instructor or TA. Only an administrator can change it. \\ \hline
 
       % USER: STUDENT
       \multicolumn{3}{|l|}{\textbf{Student (Child of User)}}\\ \hline
-      mac\_id & String & McMaster MacID. Equals \texttt{user\_name} for users who sign in through SSO; \texttt{user\_name} is authoritative. \\ \hline
+      mac\_id & String & McMaster MacID is the local part of a @mcmaster.ca email; \texttt{user\_name} is authoritative. \\ \hline
       student\_number & String & McMaster student number, unique per student \\ \hline
       enrolled\_course & Course & Capstone course in which the student is enrolled. \\ \hline
-      enrollment\_status & Enum & ENROLLED, or FLAGGED if absent from the latest import \\ \hline
+      enrollment\_status & Enum & UNCONFIRMED (self-declared), ENROLLED (matched) or FLAGGED \\ \hline
 
       % USER: Instructor
       \multicolumn{3}{|l|}{\textbf{Instructor (Child of User)}}\\ \hline
-      mac\_id & String & McMaster MacID. Equals \texttt{user\_name} for users who sign in through SSO; \texttt{user\_name} is authoritative. \\ \hline
+      mac\_id & String & McMaster MacID. Equals \texttt{user\_name} for users who sign in through @mcmaster.ca email; \texttt{user\_name} is authoritative. \\ \hline
       managed\_courses & Collection\textless Course\textgreater & Courses that the instructor manages. \\ \hline
 
       % USER: TA
@@ -1974,8 +2146,8 @@ Instructor (Dr. Reyes), Teaching Assistant
       % USER: Supervisor
       \multicolumn{3}{|l|}{\textbf{Supervisor (Child of User)}}\\ \hline
       supervisor\_type & Enum & INTERNAL (McMaster faculty) or EXTERNAL (industry sponsor). \\ \hline
-      verification\_status & Enum & UNVERIFIED or VERIFIED. INTERNAL supervisors are always VERIFIED; EXTERNAL supervisors start as UNVERIFIED. \\ \hline
-      verified\_by\_proposal & Project & The approved proposal that verified an external supervisor (empty until verified). \\ \hline
+      verification\_status & Enum & UNVERIFIED or VERIFIED. All supervisors start as UNVERIFIED. \\ \hline
+      verified\_by\_proposal & Project & The approved proposal that verified a supervisor (empty until verified). \\ \hline
 
       % Course
       \multicolumn{3}{|l|}{\textbf{Course}}\\ \hline
@@ -1991,17 +2163,17 @@ Instructor (Dr. Reyes), Teaching Assistant
       max\_team\_size & Integer & Maximum number of students allowed in a team team. \\ \hline
       allowed\_combinations & Collection\textless Set\textless Enum\textgreater\textgreater & Permitted combinations of SE, CS, and TRON students. \\ \hline
       capstone\_rules & Collection\textless String\textgreater & Additional descriptive course rules. \\ \hline
-      approval\_mode & Enum & How the course carries out team project approval: IN\_PLATFORM, EXTERNAL (instructor or TA records the outcome manually), or INTEGRATED (an approval adapter reads the outcome). See Table~\ref{tab:DefinitionsAndAcronyms}. \\ \hline
+      approval\_mode & Enum & How the course carries out team project approval: IN\_PLATFORM or EXTERNAL (instructor or TA records the outcome manually). See Table~\ref{tab:DefinitionsAndAcronyms}. \\ \hline
       threads & Collection\textless Thread\textgreater & Allow instructors to communicate important information to all supervisors and students in the course. \\ \hline
       resource & Collection\textless CourseResource\textgreater & Instructors can post course outline, timeline, guidelines, FAQ, past capstone examples, or any other course related content. \\ \hline
-      enrollment\_source & Enum & AVENUE or FILE; how the enrollment list is populated \\ \hline
       last\_enrollment\_import & DateTime & When the enrollment list was last imported (empty if never) \\ \hline
+      ta\_approval\_enabled & Boolean & default is False\\ \hline
+      ai\_summary\_enabled & Boolean & default is False\\ \hline
 
       % Student Profile
       \multicolumn{3}{|l|}{\textbf{StudentProfile}}\\ \hline
       student\_profile\_id & ID & Unique ID for each student's profile \\ \hline
       biography & String & Student Introduction and Background \\ \hline
-      program & Enum & SE, TRON, CS \\ \hline
       skills & Collection\textless String\textgreater & List of skills student has to offer \\ \hline
       interests & Collection\textless String\textgreater & List of subjects and areas of interest \\ \hline
       experience & String & Section on academic, project-based, or professional experience \\ \hline
@@ -2019,7 +2191,7 @@ Instructor (Dr. Reyes), Teaching Assistant
       members & Collection\textless Student\textgreater & Reference to all team members in the team. \\ \hline
       member\_roles & Collection\textless Enum\textgreater & All roles of team members. \\ \hline
       poc & Student & Reference to the point of contact on the team. \\ \hline
-      project & Project & The project of the team's application that has reached Agreed or a later status. Empty until then. \\ \hline
+      project & Project & The project of the team's application that has reached Ready to Submit or a later status. Empty until then. \\ \hline
       status & Enum & Derived, not stored independently: the status of the team's ProjectApplication for the project in \texttt{Team.project}, or empty if the team has no project (see Section~\ref{sec:lifecycle}). \texttt{ProjectApplication.status} is the source of truth. \\ \hline
       updated\_at & DateTime & Date and time when the record was most recently modified. \\ \hline
       ta & TA & Reference to the TA assigned to the team, if any. \\ \hline
@@ -2042,7 +2214,7 @@ Instructor (Dr. Reyes), Teaching Assistant
       title & string & Title of the project (Required). \\ \hline
       supervisor & Supervisor & A reference to the supervisor (Optional) \\ \hline
       proposer & User & A reference to the person who proposed the project \\ \hline
-      course & Course & A reference to the course that the project belongs to (Required) \\ \hline
+      organization & String & the proposer's organization (Optional) \\ \hline
       background & String & Main problem statement and background information for the project (Required) \\ \hline
       objectives & String & Objectives of the project. (Required) \\ \hline
       requirements & Collection\textless String\textgreater & List of skills and experience needed for the project (Optional) \\ \hline
@@ -2055,9 +2227,11 @@ Instructor (Dr. Reyes), Teaching Assistant
       supervisor\_capacity & Integer & Maximum number of teams that can work on the project (Required) \\ \hline
       additional & String & Additional Notes or terms for the project (Optional) \\ \hline
       confidentiality & String & Confidentiality details. (Required) \\ \hline
-      ip & String & IP agreements (Required) \\ \hline
-      status & Enum & Project status: DRAFT, PROPOSAL\_SUBMITTED, PROPOSAL\_CHANGES\_REQUESTED, PROPOSAL\_REJECTED, PROPOSAL\_WITHDRAWN, OPEN, FULL, or CLOSED (see Section~\ref{sec:lifecycle}). \\ \hline
+      ip\_status & Enum & YES, NO, MAYBE  \\ \hline
+      status & Enum & Project status: DRAFT, PROPOSAL\_SUBMITTED, PROPOSAL\_CHANGES\_REQUESTED, PROPOSAL\_REJECTED, PROPOSAL\_WITHDRAWN, OPEN, FULL, LISTED, or CLOSED (see Section~\ref{sec:lifecycle}). \\ \hline
       threads & Collection\textless Thread\textgreater & Communication medium on the project. \\ \hline
+      proposer\_type & Enum & SUPERVISOR or STUDENT \\ \hline
+      eligible\_courses & Collection<Course> & which capstone courses is this project for \\ \hline
       updated\_at & DateTime & Date and time when the record was most recently modified. \\ \hline
 
       % Project Application
@@ -2066,10 +2240,9 @@ Instructor (Dr. Reyes), Teaching Assistant
       team & Team & Reference to the team that the project application belongs to. \\ \hline
       project & Project & Reference to the Project that the application is for. \\ \hline
       submission\_date & DateTime & When the application was submitted. \\ \hline
-      status & Enum & Team-project status: APPLIED, SUPERVISOR\_ACCEPTS, AGREED, TEAM\_PROJECT\_SUBMITTED, TEAM\_PROJECT\_UNDER\_REVIEW, TEAM\_PROJECT\_CHANGES\_REQUESTED, TEAM\_PROJECT\_REJECTED, APPROVED, APPROVED\_CHANGE\_UNDER\_REVIEW, or DECLINED\_OR\_WITHDRAWN (see Section~\ref{sec:lifecycle}). \\ \hline
-      supervisor\_accepted & Boolean & Whether the supervisor has accepted the team. True means a slot is reserved for the team, until the team is declined, withdraws, is rejected, or dissolves. \\ \hline
-      team\_accepted & Boolean & Whether the team has accepted the working arrangement after supervisor acceptance. False in APPLIED and SUPERVISOR\_ACCEPTS; true in AGREED. May become true only when supervisor\_accepted is already true. \\ \hline
+      status & Enum & Team-project status: APPLIED, SUPERVISOR\_ACCEPTS, READY\_TO\_SUBMIT, TEAM\_PROJECT\_SUBMITTED, TEAM\_PROJECT\_UNDER\_REVIEW, TEAM\_PROJECT\_CHANGES\_REQUESTED, TEAM\_PROJECT\_REJECTED, APPROVED, APPROVED\_CHANGE\_UNDER\_REVIEW, or DECLINED\_OR\_WITHDRAWN (see Section~\ref{sec:lifecycle}). \\ \hline
       thread & Thread & Discussion thread for the application (empty until the first post). \\ \hline
+      ended\_reason & Enum & SUPERVISOR\_DECLINED, TEAM\_WITHDREW, PROJECT\_FULL, DISSOLVED \\ \hline
       updated\_at & DateTime & Date and time when the record was most recently modified. \\ \hline
 
       % Thread
@@ -2158,31 +2331,30 @@ Instructor (Dr. Reyes), Teaching Assistant
   \begin{longtable}{|p{4.6cm}|p{9.2cm}|}
     \hline
     \textbf{Record} & \textbf{Who can read it} \\ \hline
-    Proposal in Draft, Proposal submitted, or Proposal changes requested & The proposer, the named supervisor (once they hold a supervisor role other than unverified external supervisor), and the course instructors \\ \hline
-    Open, Full, or Closed supervisor-proposed project & Students, internal supervisors, TAs, and course instructors. An external supervisor can read only the projects they proposed or are named on (see Table~\ref{tab:ExternalAccess}). \\ \hline
-    Student-proposed project published to the student-proposed list & Students, TAs, instructors, internal supervisors, and verified external supervisors \\ \hline
+    Proposal in Draft, Proposal submitted, or Proposal changes requested & The proposer and the course instructors \\ \hline
+    Open, Full, or Closed supervisor-proposed project & Students, TAs, instructors, and verified supervisors. An unverified supervisor can read only their own. \\ \hline
+    Listed student-proposed project & Students, TAs, instructors, and verified supervisors \\ \hline
+    Student and team profiles & Students, TAs, and instructors. A supervisor can read only the profiles of teams that applied to their own projects. \\ \hline
     Project application, and threads on a project, application, or team formation & The participants in it, and the course instructors and TAs \\ \hline
-    Student and team profiles & Students, TAs, instructors, internal supervisors, and verified external supervisors. Not unverified external supervisors. \\ \hline
     Team-project status & The team, its supervisor, and the course instructors and TAs \\ \hline
     Team project approval feedback & The team, the course instructors and TAs \\ \hline
-    Course reference material and proposal template & Every signed-in user with a role, including unverified external supervisors \\ \hline
+    Course reference material and proposal template & Every signed-in user with a role, including unverified supervisors \\ \hline
     Course administrative records (e.g. enrolled students, list of unselected projects) & Only course instructors and TAs \\ \hline
     Name of the TA assigned to a team & the team, its supervisor, and course instructors and TAs \\ \hline
     \caption{Visibility by record type and state} \label{tab:Visibility}
   \end{longtable}
 
-  \phantomsection\hypertarget{TAB-ExternalAccess}{}
-  \begin{longtable}{|p{5.2cm}|p{4.2cm}|p{4.2cm}|}
-    \hline
-    \textbf{Record} & \textbf{Unverified external supervisor} & \textbf{Verified external supervisor} \\ \hline
-    Course reference material (outline, calendar, FAQ, guidelines, past project examples) & Yes & Yes \\ \hline
-    Proposal template & Yes & Yes \\ \hline
-    Their own proposals and projects, and threads on them & Yes & Yes \\ \hline
-    Applications to their own projects, and the profiles of the applying teams & Not applicable (no project is listed yet) & Yes \\ \hline
-    Student and team profiles & No & Yes \\ \hline
+  \phantomsection\hypertarget{TAB-SupervisorAccess}{}
+  \begin{longtable}{|p{5.6cm}|p{4cm}|p{4cm}|}
+    \hline \textbf{Record} & \textbf{Unverified supervisor} & \textbf{Verified supervisor} \\ \hline
+    Course reference material, proposal template & Yes & Yes \\ \hline
+    Own proposals and projects, and threads on them & Yes & Yes \\ \hline
+    All listed supervisor-proposed projects & No & Yes \\ \hline
     Student-proposed projects & No & Yes \\ \hline
-    Other supervisors' proposals and projects & No & No \\ \hline
-    \caption{What an external supervisor can read} \label{tab:ExternalAccess}
+    Profiles of teams that applied to their own projects & N/A & Yes \\ \hline
+    Other student and team profiles & No & No \\ \hline
+    Other supervisors' unlisted proposals & No & No \\ \hline
+    \caption{What a supervisor can read} \label{tab:SupervisorAccess}
   \end{longtable}
 
   \subsubsection{Consent}
@@ -2196,9 +2368,8 @@ Instructor (Dr. Reyes), Teaching Assistant
   \subsubsection{Encryption}
   \begin{enumerate}
     \item[]\reqitem{dprnum}{DPR_TLSCommunication} The system shall utilize standard and secure network protocols HTTP with TLS to establish secure communication within \projname{}
-    \item[]\reqitem{dprnum}{DPR_McMasterSSO} The system shall utilize McMaster SSO for McMaster student and staff authentication
     \item[]\reqitem{dprnum}{DPR_EncryptionAtRest} The system shall encrypt personal information and any confidential data at rest
-    \item[]\reqitem{dprnum}{DPR_ExternalSupervisorAuthentication} The system shall use another trusted identity provider to authenticate external supervisors
+    \item[]\reqitem{dprnum}{DPR_LocalAuthentication} The system shall authenticate all users with a verified email address and password, and shall hash and salt passwords (see \nfrref{NFR_PasswordHash}).
     \item[]\reqitem{dprnum}{DPR_NoPlaintextPasswords} The system shall not retain or store any user passwords in plaintext but use securely managed access and refresh tokens to maintain sessions
   \end{enumerate}
 
@@ -2208,11 +2379,13 @@ Instructor (Dr. Reyes), Teaching Assistant
     \item[]\reqitem{dprnum}{DPR_McMasterPrivacyPolicies} The system shall also adhere to data privacy policies applicable to McMaster and the related faculties
     \item[]\reqitem{dprnum}{DPR_ThirdPartyAPIAuthentication} The system shall ensure secure authentication and communication with APIs and third party services
     \item[]\reqitem{dprnum}{DPR_SecurityIncidentReporting} Unauthorized access, data breaches, data loss or disclosure shall be documented and sent to the relevant parties and the University
+    \item[]\reqitem{dprnum}{DPR_AIDataLimits} Where an AI summary is enabled, the system shall send only the submitted team project fields, and shall not send them to a provider not approved under FIPPA.
   \end{enumerate}
 
   \subsubsection{Enrollment Data}
   \begin{enumerate}
-    \item[]\reqitem{dprnum}{DPR_MinimalEnrollmentData} The system shall import only the enrollment fields it needs (name, email or MacID, program, and course) from Avenue to Learn or an uploaded file.
+    \item[]\reqitem{dprnum}{DPR_MinimalEnrollmentData} The system shall import only the enrollment fields it needs (
+      student number, MacID, first and last name, and email) from an uploaded enrollment list file.
     \item[]\reqitem{dprnum}{DPR_EnrollmentDataClassification} The system shall treat imported enrollment data as student information, subject to \dprref{DPR_EndOfTermStudentDataDeletion} and \dprref{DPR_FIPPACompliance}.
   \end{enumerate}
 
@@ -2302,7 +2475,7 @@ Instructor (Dr. Reyes), Teaching Assistant
   \subsubsection{Speed and Latency Requirements}
   \begin{enumerate}[label=PR-SL\arabic*, ref=PR-SL\arabic*]
     \item[]\idlabel{NFR_PerfTail}\label{NFR_PerfTail} The system shall respond to user requests with a \tailPercentile{} percentile latency of at most \tailLatency{}.\\
-    \textbf{Rationale}: Use is concentrated at the start of the academic year, when projects are proposed and teams are formed (see System Context). The system is expected to have up to \concurrentUsers{} staff, students, and external supervisors active at the same time during this period. A slow experience can hurt adoption, and a failure to handle load can lead to service degradation.\\
+    \textbf{Rationale}: Use is concentrated at the start of the academic year, when projects are proposed and teams are formed (see System Context). The system is expected to have up to \concurrentUsers{} staff, students, and supervisors active at the same time during this period. A slow experience can hurt adoption, and a failure to handle load can lead to service degradation.\\
     \textbf{Fit Criterion}: A load test simulates \concurrentUsers{} concurrent users for a sustained period. Each simulated user repeatedly performs a representative mix of tasks (e.g., browsing the project catalog, viewing a project, applying to a project, replying to a thread) with a \thinkTime{} pause between actions. The latency of every request is recorded, and the \tailPercentile{} percentile is at most \tailLatency{}. The resulting request rate is measured and reported with the test results, rather than fixed in advance.
 
   \end{enumerate}
@@ -2419,7 +2592,7 @@ Instructor (Dr. Reyes), Teaching Assistant
 
     \item[]\idlabel{NFR_Authorize}\label{NFR_Authorize} The system shall restrict access only to students, TAs, and instructors directly enrolled in the capstone courses, and to potential supervisors approved by an instructor.
     All users are only able to access data that they are approved to view.
-    External supervisors can access only the data permitted to them in Table~\ref{tab:Visibility}.\\
+    Unverified supervisors can access only the data permitted to them in Table~\ref{tab:Visibility}.\\
     \textbf{Rationale}: The system stores sensitive user and course data which is a primary target of cyber attacks.\\
     \textbf{Fit Criterion}: Authenticated users receive an error response when requesting or modifying data they are not authorized to view or modify.
 
@@ -2514,9 +2687,11 @@ Instructor (Dr. Reyes), Teaching Assistant
     Functional Req & Stakeholder Req & Use Case \\
     \midrule
     \rref{FR_SupervisorProposal} & \srref{SR_ProposalTemplate} & \ucref{UC_SubmitProposal} \\ \hline
-    \rref{FR_ProposalOptionalFields} & \srref{SR_OptionalFields} & \ucref{UC_SubmitProposal} \\ \hline
     \rref{FR_StudentProposal} & \srref{SR_StudentProposals} & \ucref{UC_ProposeOwnProject} \\ \hline
-    \rref{FR_ReviewProposal} & \srref{SR_HumanApproval} & \ucref{UC_ReviewProposal} \\ \hline
+    \rref{FR_ReviewProposal} & \srref{SR_HumanApproval}, \srref{SR_StudentProposals} & \ucref{UC_ReviewProposal}, \ucref{UC_ProposeOwnProject} \\ \hline
+    \rref{FR_ProposalOptionalFields} & \srref{SR_OptionalFields} & \ucref{UC_SubmitProposal} \\ \hline
+    \rref{FR_InstructorEditProposal} & \srref{SR_ReduceAdmin} & \ucref{UC_ReviewProposal} \\ \hline
+    \rref{FR_ConfigureTemplates} & \srref{SR_ProposalTemplate}, \srref{SR_OptionalFields}, \srref{SR_CourseConfig}, \srref{SR_TeamSubmissionChecks} & \ucref{UC_SubmitProposal}, \ucref{UC_ApproveTeamProject} \\ \hline
     \rref{FR_ViewApprovedProjects} & \srref{SR_BrowseProjects}, \srref{SR_SinglePlace} & \ucref{UC_BrowseProjects} \\ \hline
     \rref{FR_ViewProjectStatus} & \srref{SR_BrowseProjects}, \srref{SR_ProjectStatus} & \ucref{UC_BrowseProjects} \\ \hline
     \rref{FR_StudentProfile} & \srref{SR_StudentProfiles} & -- \\ \hline
@@ -2527,24 +2702,33 @@ Instructor (Dr. Reyes), Teaching Assistant
     \rref{FR_TeamRecommend} & -- & -- \\ \hline
     \rref{FR_ProjectInterest} & \srref{SR_SinglePlace} & \ucref{UC_SelectProject} \\ \hline
     \rref{FR_DeclineTeam} & \srref{SR_SinglePlace} & \ucref{UC_SelectProject} \\ \hline
+    \rref{FR_WithdrawOnFull} & \srref{SR_ProjectStatus}, \srref{SR_StatusNotify} & \ucref{UC_SelectProject} \\ \hline
+    \rref{FR_ReopenApplication} & \srref{SR_ProjectStatus} & \ucref{UC_SelectProject} \\ \hline
     \rref{FR_ProjectThreads} & \srref{SR_ReviewDialogue}, \srref{SR_SinglePlace} & \ucref{UC_ReviewProposal} \\ \hline
     \rref{FR_ThreadsNotify} & \srref{SR_StatusNotify} & \ucref{UC_NotifyChecklist} \\ \hline
     \rref{FR_RequestApproval} & \srref{SR_ReviewDialogue}, \srref{SR_HumanApproval} & \ucref{UC_ApproveTeamProject} \\ \hline
     \rref{FR_ApprovalResponse} & \srref{SR_HumanApproval}, \srref{SR_ReviewDialogue}, \srref{SR_TAApproval} & \ucref{UC_ApproveTeamProject} \\ \hline
-    \rref{FR_ExternalApproval} & \srref{SR_HumanApproval} & -- \\ \hline
+    \rref{FR_ExternalApproval} & \srref{SR_HumanApproval}, \srref{SR_TAApproval} & -- \\ \hline
     \rref{FR_ApprovalPreflightValidate} & \srref{SR_TeamSubmissionChecks} & \ucref{UC_ApproveTeamProject} \\ \hline
     \rref{FR_ApprovalRevision} & \srref{SR_ReviewDialogue} & -- \\ \hline
+    \rref{FR_TAApprovalSetting} & \srref{SR_TAApproval}, \srref{SR_CourseConfig} & \ucref{UC_ApproveTeamProject} \\ \hline
+    \rref{FR_AIReviewSummary} & \srref{SR_TeamSubmissionChecks} & \ucref{UC_ApproveTeamProject} \\ \hline
     \rref{FR_DisableFeatures} & \srref{SR_CourseConfig} & -- \\ \hline
     \rref{FR_ReferenceMaterial} & \srref{SR_ProposalGuidance}, \srref{SR_CourseInfoEarly}, \srref{SR_CrossCourseTimelines} & \ucref{UC_SubmitProposal}, \ucref{UC_ViewTimelines} \\ \hline
     \rref{FR_RequiredActionsList} & \srref{SR_Checklist} & \ucref{UC_NotifyChecklist} \\ \hline
     \rref{FR_ActionRequiredEmail} & \srref{SR_PushNotify}, \srref{SR_Checklist} & \ucref{UC_NotifyChecklist} \\ \hline
     \rref{FR_ReadCourseInformation} & \srref{SR_UnselectedProjects}, \srref{SR_TeamValidity} & \ucref{UC_ValidateTeams}, \ucref{UC_FollowUpUnselected} \\ \hline
     \rref{FR_ExportCourseInformation} & \srref{SR_ReduceAdmin}, \srref{SR_TeamValidity} & \ucref{UC_ValidateTeams} \\ \hline
-    \rref{FR_MacSSO} & \srref{SR_ExternalSupervisorAccess} & -- \\ \hline
-    \rref{FR_AuthorizationRBAC} & \srref{SR_ExternalSupervisorAccess} & -- \\ \hline
-    \rref{FR_UpdateRoles} & \srref{SR_ExternalSupervisorAccess} & -- \\ \hline
-    \rref{FR_ExternalSupervisorVerification} & \srref{SR_ExternalSupervisorAccess} & \ucref{UC_SubmitProposal} \\ \hline
-    \rref{FR_ExternalSupervisorScope} & \srref{SR_ExternalSupervisorAccess} & \ucref{UC_SubmitProposal}, \ucref{UC_ViewTeam} \\ \hline
+    \rref{FR_UnselectedMessages} & \srref{SR_UnselectedProjects} & \ucref{UC_FollowUpUnselected} \\ \hline
+    \rref{FR_IPChecklist} & \srref{SR_IPTracking}, \srref{SR_Checklist} & \ucref{UC_SubmitProposal}, \ucref{UC_NotifyChecklist} \\ \hline
+    \rref{FR_Register} & \srref{SR_SelfRegistration}, \srref{SR_SupervisorAccess} & \ucref{UC_Register} \\ \hline
+    \rref{FR_VerifyEmail} & \srref{SR_SelfRegistration} & \ucref{UC_Register} \\ \hline
+    \rref{FR_SignIn} & \srref{SR_SelfRegistration} & -- \\ \hline
+    \rref{FR_FlagAccounts} & \srref{SR_Enrollment}, \srref{SR_SelfRegistration} & \ucref{UC_ImportEnrollment} \\ \hline
+    \rref{FR_AuthorizationRBAC} & \srref{SR_SupervisorAccess} & -- \\ \hline
+    \rref{FR_UpdateRoles} & \srref{SR_SupervisorAccess}, \srref{SR_SelfRegistration} & -- \\ \hline
+    \rref{FR_SupervisorVerification} & \srref{SR_SupervisorAccess} & \ucref{UC_SubmitProposal}, \ucref{UC_ReviewProposal} \\ \hline
+    \rref{FR_SupervisorScope} & \srref{SR_SupervisorAccess} & \ucref{UC_SubmitProposal}, \ucref{UC_ViewTeam} \\ \hline
     \rref{FR_LogExternalErrors} & -- & -- \\ \hline
     \rref{FR_RejectComponentDisable} & -- & -- \\ \hline
     \rref{FR_DisplayTimestamps} & -- & -- \\ \hline
@@ -2568,9 +2752,11 @@ Instructor (Dr. Reyes), Teaching Assistant
     Functional Req & Nonfunctional Req \\
     \midrule
     \rref{FR_SupervisorProposal} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_ConcurrencySafety} \\ \hline
-    \rref{FR_ProposalOptionalFields} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_StudentProposal} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_ReviewProposal} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_ProposalOptionalFields} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_ConcurrencySafety} \\ \hline
+    \rref{FR_InstructorEditProposal} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_ConfigureTemplates} & \idref{NFR_LiveDisable}, \idref{NFR_Authorize} \\ \hline
     \rref{FR_ViewApprovedProjects} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_PerfTail}, \idref{NFR_PeakUsers} \\ \hline
     \rref{FR_ViewProjectStatus} & \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_StudentProfile} & \idref{NFR_Authorize}, \idref{NFR_EssentialPersonal}, \idref{NFR_EncryptRest} \\ \hline
@@ -2581,6 +2767,8 @@ Instructor (Dr. Reyes), Teaching Assistant
     \rref{FR_TeamRecommend} & \idref{NFR_ChangeEffort} \\ \hline
     \rref{FR_ProjectInterest} & \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_DeclineTeam} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_WithdrawOnFull} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_ReopenApplication} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
     \rref{FR_ProjectThreads} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
     \rref{FR_ThreadsNotify} & \idref{NFR_Uptime} \\ \hline
     \rref{FR_RequestApproval} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
@@ -2588,15 +2776,24 @@ Instructor (Dr. Reyes), Teaching Assistant
     \rref{FR_ExternalApproval} & \idref{NFR_LiveDisable}, \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
     \rref{FR_ApprovalPreflightValidate} & \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_ApprovalRevision} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_TAApprovalSetting} & \idref{NFR_Authorize}, \idref{NFR_LiveDisable} \\ \hline
+    \rref{FR_AIReviewSummary} & \idref{NFR_EssentialPersonal}, \idref{NFR_LiveDisable} \\ \hline
     \rref{FR_DisableFeatures} & \idref{NFR_LiveDisable}, \idref{NFR_Authorize} \\ \hline
     \rref{FR_ReferenceMaterial} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_Authorize} \\ \hline
     \rref{FR_RequiredActionsList} & \idref{NFR_UsabilityFirstSuccess}, \idref{NFR_LearnUnassisted}, \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_ActionRequiredEmail} & \idref{NFR_ConcurrencySafety}, \idref{NFR_Uptime} \\ \hline
     \rref{FR_ReadCourseInformation} & \idref{NFR_Authorize}, \idref{NFR_EssentialPersonal} \\ \hline
     \rref{FR_ExportCourseInformation} & \idref{NFR_Authorize}, \idref{NFR_ConcurrencySafety} \\ \hline
-    \rref{FR_MacSSO} & \idref{NFR_Authenticate}, \idref{NFR_EncryptTransit}, \idref{NFR_PasswordHash} \\ \hline
+    \rref{FR_UnselectedMessages} & \idref{NFR_Authorize} \\ \hline
+    \rref{FR_IPChecklist} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_Register} & \idref{NFR_Authenticate}, \idref{NFR_EncryptTransit}, \idref{NFR_PasswordHash}, \idref{NFR_EssentialPersonal} \\ \hline
+    \rref{FR_VerifyEmail} & \idref{NFR_Authenticate}, \idref{NFR_EncryptTransit} \\ \hline
+    \rref{FR_SignIn} & \idref{NFR_Authenticate}, \idref{NFR_EncryptTransit}, \idref{NFR_PasswordHash} \\ \hline
+    \rref{FR_FlagAccounts} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
     \rref{FR_AuthorizationRBAC} & \idref{NFR_Authorize}, \idref{NFR_EssentialPersonal} \\ \hline
     \rref{FR_UpdateRoles} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_SupervisorVerification} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
+    \rref{FR_SupervisorScope} & \idref{NFR_Authorize}, \idref{NFR_EssentialPersonal} \\ \hline
     \rref{FR_LogExternalErrors} & \idref{NFR_Uptime}, \idref{NFR_AuditLog}, \idref{NFR_AuditTamper} \\ \hline
     \rref{FR_RejectComponentDisable} & \idref{NFR_LiveDisable}, \idref{NFR_ConcurrencySafety} \\ \hline
     \rref{FR_DisplayTimestamps} & \idref{NFR_AuditLog} \\ \hline
@@ -2607,8 +2804,6 @@ Instructor (Dr. Reyes), Teaching Assistant
     \rref{FR_EnrollmentDiscrepency} & \idref{NFR_ConcurrencySafety}, \idref{NFR_AuditLog} \\ \hline
     \rref{FR_NeedsGroup} & \idref{NFR_Authorize} \\ \hline
     \rref{FR_AssignTA} & \idref{NFR_Authorize}, \idref{NFR_ConcurrencySafety} \\ \hline
-    \rref{FR_ExternalSupervisorVerification} & \idref{NFR_Authorize}, \idref{NFR_AuditLog} \\ \hline
-    \rref{FR_ExternalSupervisorScope} & \idref{NFR_Authorize}, \idref{NFR_EssentialPersonal} \\ \hline
     \bottomrule
     \caption{Traceability Between Functional and Nonfunctional Requirements}
     \label{tab:FR2Rtm}
@@ -2631,7 +2826,7 @@ Instructor (Dr. Reyes), Teaching Assistant
   The scope was decided based on an estimate of what stakeholders need and what would be considered nice-to-have features, as described in Section~\ref{sec:scope}.
 
   Keystone focuses on project proposals, discovery, team formation, visibility, and project approvals rather than 
-  the entire capstone lifecycle. Features such as automated project evaluations, AI-features, full course management, 
+  the entire capstone lifecycle. Features such as automated project evaluations, automated approvals, full course management,
   post-approval supervision, meeting scheduling, messaging, and intellectual property dispute resolution were excluded to 
   keep the project scope manageable and most were not desirable implementations for the stakeholders or were simply 
   overkill for this project. Also, too much automation was undesirable by stakeholders as instructors prefer to be in 
@@ -2677,29 +2872,26 @@ Instructor (Dr. Reyes), Teaching Assistant
 
   \paragraph{Data Visibility and Hosting:} The CS instructor asked whether data can stay internal to
   McMaster when external supervisors are involved, and whether internal-only hosting would prevent those
-  supervisors from reaching it. The data in \projname{} falls into four groups, and none of them needs to be
+  supervisors from reaching it. The data in \projname{} falls into three groups, and none of them needs to be
   confined to the university network.
   \begin{itemize}
     \item \emph{Reference material} (course outline, expectations, FAQ, past project examples, and the proposal
-    template) is not sensitive, and every signed-in user can read it, including an unverified external supervisor.
+    template) is not sensitive, and every signed-in user can read it, including an unverified supervisor.
     \item \emph{Student and team profiles} contain only what students choose to enter, which is comparable to a
     professional profile on Linkedin or their personal websites. They are visible to course members,
-    internal supervisors, and verified external supervisors, and users are informed of this through the
+    and the supervisors of the projects the student applies to, and users are informed of this through the
     privacy notice (\dprref{DPR_PrivacyNotice}).
-    \item \emph{Industry project proposals} are confidential to their sponsors. They are protected by access
-    control, not by hosting location: an external supervisor sees only their own proposals, and other supervisors never see them
-    (\rref{FR_ExternalSupervisorScope}).
     \item \emph{Administrative records} (e.g. the imported enrollment list, approval feedback, and the
-    audit log) are restricted by role and are never visible to external supervisors. A supervisor sees only the status of their team's project and the name of the team's
+    audit log) are restricted by role and are never visible to supervisors. A supervisor sees only the status of their team's project and the name of the team's
     assigned TA.
   \end{itemize}
-  Because the data that external supervisors can reach is public in nature, self-published by students, or
-  protected by role-based access, \projname{} does not need to be restricted to the university network, and
-  doing so would stop industry sponsors from using it. Instead, access depends on who signs in. A McMaster sign-in
-  is accepted as proof of affiliation. A sign-in through the external provider proves nothing, so it starts
-  \emph{unverified} with access to reference material only, and becomes \emph{verified}, gaining access to
-  student profiles and student-proposed projects, only when an instructor approves a proposal that the user
-  submitted (\rref{FR_ExternalSupervisorVerification}). Users also accept terms of use and a privacy notice at
+  Reference material and templates are visible to every signed-in user.
+  Unlisted proposals are visible only to their proposer and instructors.
+  Listed projects are already visible to all students, so verified supervisors may read them too.
+  A supervisor sees student and team profiles only for teams that applied to their own projects.
+  Users register with a verified email; a mcmaster.ca address is accepted as McMaster affiliation only after the mailbox
+  is verified, and self-selected roles are checked against the classlist after import.
+  Users also accept terms of use and a privacy notice at
   sign-in, which informs them of what is visible to whom. This supplements access control and FIPPA compliance
   (\dprref{DPR_FIPPACompliance}) and does not replace them. Where \projname{} is hosted does not change who may
   see which records. The protection of personal information on
@@ -2709,8 +2901,10 @@ Instructor (Dr. Reyes), Teaching Assistant
   \subsection{AI Requirements}
   \label{rat:ai-requirements}
 
-  Implementing an AI-based solution is primarily outside the core project scope and is instead considered a stretch goal. The 
-  system does not require training an AI model to fulfill its primary functionality.
+  An optional AI summary helps reviewers judge relevance. This does not require training an AI model.
+  It will most likely require careful prompt creation.
+  It is advisory only, disableable per course, and limited by \dprref{DPR_AIDataLimits}.
+
 
   \section{Likely Changes}\label{LC_LikelyChanges}
   \plt{Give the likely changes, with traceability to the entity that is likely to change.}
@@ -2722,12 +2916,11 @@ Instructor (Dr. Reyes), Teaching Assistant
       may be refined as more instructors are interviewed, and additional roles may be needed for people outside the main
       stakeholders, such as maintainers.
       \textit{Affected Entities:} User, Student, Instructor, Supervisor, TA.
-      \textit{Related Requirements:} \rref{FR_MacSSO}, \rref{FR_AuthorizationRBAC}, \rref{FR_UpdateRoles}.
+      \textit{Related Requirements:} \rref{FR_Register}, \rref{FR_AuthorizationRBAC}, \rref{FR_UpdateRoles}.
 
       \item[]\reqitem{lcnum}{LC_TeamCourseRestrictions}
       \textbf{Course and Team Rules.}
-      The team formation and eligibility rules may change. The CS instructor has not yet been interviewed, so CS team
-      sizes and program restrictions are unconfirmed, and students from other departments (e.g., ECE or iBioMed students
+      The team formation and eligibility rules may change. Students from other departments (e.g., ECE or iBioMed students
       on TRON projects) may need rules beyond team size and program combinations.
       \textit{Affected Entities:} Student, Team, Course.
       \textit{Related Requirements:} \rref{FR_ValidateTeamRules}, \rref{FR_DisableFeatures}.
@@ -2759,10 +2952,12 @@ Instructor (Dr. Reyes), Teaching Assistant
 
       \item[]\reqitem{lcnum}{LC_SignIn}
       \textbf{Sign-In and Re-Verification.}
+      McMaster single sign-on may replace local registration if the university approves it.
+      University approval is a long, complicated process, which is why SSO is no longer a requirement in this doc.
       How users sign in, and which actions require a user to re-verify their identity, may change as
       security requirements change. This could be due to incidents, legal changes, or other external factors.
       \textit{Affected Entity:} User.
-      \textit{Related Requirements:} \rref{FR_MacSSO}, \rref{FR_ReverifyUsers}.
+      \textit{Related Requirements:} \rref{FR_SignIn}, \rref{FR_ReverifyUsers}.
 
       \item[]\reqitem{lcnum}{LC_CourseFeatures}
       \textbf{Course Features and Settings.}
@@ -2826,8 +3021,8 @@ Instructor (Dr. Reyes), Teaching Assistant
     associated course and their respective roles/relationships in this environemnt will not change.
     \item
     \textbf{Vision and Overall Flow.} The general workflow will remain unchanged: students may
-    browse projects at any time, with or without a team, and form teams based on their interests. A student must be in
-    a team to apply for or propose a project, and the team's project then obtains instructor approval.
+    browse projects at any time, with or without a team, and form teams based on their interests. A student must be in a
+    team to apply for a supervisor-proposed project and to submit a team project; a student may propose a project without a team.
   \end{itemize}
 
   \newpage{}
@@ -3191,11 +3386,11 @@ and then the dependencies between features.
 
 \subsection{Phase 1: Core Workflow (implemented in the course)}
 \begin{itemize}
-    \item Importing course enrollment from Avenue to Learn, with file upload as an alternative, and a list
+    \item Importing course enrollment from the Aveneu enrollment file, and a list
     of enrolled students who are not on a team (\ucref{UC_ImportEnrollment}; \idref{SR_Enrollment}). Team validation
     (\ucref{UC_ValidateTeams}) needs to know who is enrolled, so this comes first.
-    \item External supervisor sign-in with an unverified state, verification by approval of the supervisor's own proposal,
-    and scoped visibility (\idref{SR_ExternalSupervisorAccess}). This is needed before any real sponsor uses the platform, so it
+    \item Registration with email verification, supervisor and student role choice, supervisor verification, and scoped visibility.
+    (\idref{SR_SupervisorAccess}). This is needed before any real user uses the platform, so it
     is not deferred.
     \item Supervisor proposal submission with a structured template, and
     instructor approval before a project is listed
@@ -3225,20 +3420,21 @@ and then the dependencies between features.
     \idref{SR_CrossCourseTimelines}).
     \item Identifying unselected projects
     (\ucref{UC_FollowUpUnselected}; \idref{SR_UnselectedProjects}).
+    \item Student-initiated project proposals
+    (\ucref{UC_ProposeOwnProject}; \idref{SR_StudentProposals}). Phase 1 already
+    provides most of the approval flow, so this mainly adds a proposal path, a
+    student-proposed project list that users can browse, and an optional field
+    for naming a supervisor.
   \end{itemize}
 
   \subsection{Phase 3: Extended Features (implemented if time allows)}
   \begin{itemize}
-    \item Student-initiated project proposals
-    (\ucref{UC_ProposeOwnProject}; \idref{SR_StudentProposals}). Phase 1 already
-    provides most of the approval flow, so this mainly adds a proposal path, a
-    student-proposed project list that supervisors can browse, and an optional field
-    for naming a supervisor.
     \item Guidelines, FAQ, examples of past projects, and early access to course
     information (\idref{SR_ProposalGuidance}, \idref{SR_CourseInfoEarly}). This
     is mostly content, so it can be added without changing the core system.
     \item Supervisor capacity limits (a count of teams per supervisor) and
     related checks.
+    \item Optional AI review summary feature
   \end{itemize}
 
   \subsection{Future Work (not implemented, or faked for the demo)}
@@ -3256,14 +3452,13 @@ and then the dependencies between features.
     \item Automatic deletion of student data at the end of a course cycle and deletion
     on request (\idref{DPR_EndOfTermStudentDataDeletion}, \idref{DPR_UserManagedContentDeletion})
     are not part of the demo, which uses seeded data.
+    \item McMaster SSO and Avenue integration, if the university approves
   \end{itemize}
 
   \subsection{Faked or Simplified for the Course}
   \begin{itemize}
     \item Email delivery may use a test mailbox or log messages instead of
     reaching real inboxes during demos.
-    \item Authentication may use a simplified sign-in for the demo, with real
-    integration with university accounts as future work.
     \item Data may be seeded with example projects, teams, and supervisors
     instead of imported from the existing forms and spreadsheets.
   \end{itemize}
