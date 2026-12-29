@@ -23,7 +23,6 @@ function team(id: string, name: string): Team {
           last_name: alice.last_name,
           email: alice.email,
         },
-        student_number: '400000001',
         joined_at: '2026-09-05T00:00:00Z',
       },
     ],

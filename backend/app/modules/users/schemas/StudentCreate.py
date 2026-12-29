@@ -5,15 +5,6 @@ from pydantic import StringConstraints
 
 from app.modules.users.models.User import UserRole
 
-StudentNumber = Annotated[
-    str,
-    StringConstraints(
-        strip_whitespace=True,
-        min_length=1,
-        max_length=20,
-    ),
-]
-
 CourseCode = Annotated[
     str,
     StringConstraints(
@@ -36,7 +27,5 @@ class StudentCreate(schemas.BaseUserCreate):
     ]
 
     role: Literal[UserRole.STUDENT] = UserRole.STUDENT
-
-    student_number: StudentNumber
 
     course_code: CourseCode

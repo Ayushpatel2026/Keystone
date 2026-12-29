@@ -82,7 +82,7 @@ async def world(session: AsyncSession) -> World:
     students = []
     for i in range(3):
         s = _user(UserRole.STUDENT, f"s{i}")
-        s.student = Student(student_number=uuid.uuid4().hex[:10], course_id=course.id)
+        s.student = Student(course_id=course.id)
         students.append(s)
 
     session.add_all([supervisor, other_supervisor, ta, instructor, *students])
@@ -438,9 +438,7 @@ async def test_nonmember_or_other_course_is_hidden(
     await session.flush()
     user = _user(role, "outsider")
     if role == UserRole.STUDENT:
-        user.student = Student(
-            student_number=uuid.uuid4().hex[:10], course_id=world.project.course_id
-        )
+        user.student = Student(course_id=world.project.course_id)
     elif role == UserRole.INSTRUCTOR:
         user.instructor = Instructor(course_links=[InstructorCourse(course_id=course.id)])
     else:

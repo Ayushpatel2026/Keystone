@@ -1,16 +1,14 @@
 import uuid
-from collections.abc import Collection
 from typing import Any
 
 from sqlalchemy import exists, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.courses.models import Course
-from app.modules.courses.service import normalize_course_code
+from app.modules.courses.service import get_course_by_code, normalize_course_code
 from app.modules.users.models import (
     TA,
-    Instructor,
+    EnrollmentStatus,
     InstructorCourse,
     Student,
     Supervisor,
@@ -19,6 +17,8 @@ from app.modules.users.models import (
     User,
     UserRole,
 )
+
+MCMASTER_DOMAIN = "mcmaster.ca"
 
 
 class CourseNotFoundError(Exception):
@@ -29,6 +29,16 @@ class CourseNotFoundError(Exception):
 class RegistrationConflictError(Exception):
     # Raised when the email or student number already exists.
     pass
+
+
+class RegistrationNotAllowedError(Exception):
+    # Raised when the email address cannot register for the requested role
+    pass
+
+
+def _is_mcmaster_email(email: str) -> bool:
+    # exact domain match
+    return email.rpartition("@")[2].lower() == MCMASTER_DOMAIN
 
 
 async def get_users(
@@ -63,102 +73,49 @@ async def get_users(
     return list((await session.scalars(stmt)).all())
 
 
-async def get_courses_by_codes(
-    session: AsyncSession,
-    course_codes: Collection[str],
-) -> dict[str, Course]:
-
-    # Normalize all codes so casing and spacing differences don't matter.
-    normalized_codes = {normalize_course_code(code) for code in course_codes}
-
-    if not normalized_codes:
-        return {}
-
-    result = await session.scalars(select(Course).where(Course.code.in_(normalized_codes)))
-
-    courses = list(result)
-
-    # Key by normalized course code for easy lookup by the registration
-    # payload's course_code/course_codes fields.
-    courses_by_code = {normalize_course_code(course.code): course for course in courses}
-
-    missing = normalized_codes - courses_by_code.keys()
-
-    if missing:
-        raise CourseNotFoundError(", ".join(sorted(missing)))
-
-    return courses_by_code
-
-
-def build_user(
-    data: dict[str, Any],
-    courses: dict[str, Course],
-) -> User:
+async def build_user(session: AsyncSession, data: dict[str, Any]) -> User:
 
     # Remove role-specific registration fields before constructing User.
     data = dict(data)
 
-    student_number = data.pop("student_number", None)
+    # course code is the only field that generic User does not have
     course_code = data.pop("course_code", None)
-    course_codes = data.pop("course_codes", None)
-
-    supervisor_type = data.pop(
-        "supervisor_type",
-        SupervisorType.EXTERNAL,
-    )
-
-    verification_status = data.pop(
-        "verification_status",
-        SupervisorVerificationStatus.UNVERIFIED,
-    )
 
     user = User(**data)
 
+    is_mcmaster_email = _is_mcmaster_email(user.email)
+
+    if is_mcmaster_email:
+        user.mac_id = user.email.rpartition("@")[0]
+
     match UserRole(data["role"]):
         case UserRole.STUDENT:
-            if student_number is None or course_code is None:
-                raise ValueError("A student needs a student_number and course_code")
+            if not is_mcmaster_email:
+                raise RegistrationNotAllowedError("Students must use a mcmaster.ca email.")
 
             normalized_code = normalize_course_code(course_code)
+            course = await get_course_by_code(session, normalized_code)
 
+            if course is None:
+                raise CourseNotFoundError("This course does not exist.")
+
+            # TODO - once enrollment module is implemented check if this student has already been
+            #  imported to this class and update enrollment status accordingly
             user.student = Student(
-                student_number=student_number,
-                course_id=courses[normalized_code].id,
-            )
-
-        case UserRole.TA:
-            if course_code is None:
-                raise ValueError("A TA needs a course_code")
-
-            normalized_code = normalize_course_code(course_code)
-
-            user.ta = TA(
-                course_id=courses[normalized_code].id,
-            )
-
-        case UserRole.INSTRUCTOR:
-            if not course_codes:
-                raise ValueError("An instructor needs at least one course")
-
-            # Resolve course codes to IDs while avoiding duplicate links.
-            normalized_codes = dict.fromkeys(normalize_course_code(code) for code in course_codes)
-
-            user.instructor = Instructor(
-                course_links=[
-                    InstructorCourse(
-                        course_id=courses[code].id,
-                    )
-                    for code in normalized_codes
-                ]
+                course_id=course.id,
+                enrollment_status=EnrollmentStatus.UNCONFIRMED,
             )
 
         case UserRole.SUPERVISOR:
-            # TODO: POC ONLY — users can choose their supervisor type
-            # and verification status. Remove this POST POC.
             user.supervisor = Supervisor(
-                supervisor_type=supervisor_type,
-                verification_status=verification_status,
+                supervisor_type=(
+                    SupervisorType.INTERNAL if is_mcmaster_email else SupervisorType.EXTERNAL
+                ),
+                verification_status=SupervisorVerificationStatus.UNVERIFIED,
             )
+
+        case _:
+            raise RegistrationNotAllowedError("This role cannot be self registered.")
 
     return user
 
@@ -168,21 +125,7 @@ async def create_user_with_profile(
     data: dict[str, Any],
 ) -> User:
 
-    # Gather every course code required by this registration.
-    requested_codes = set(data.get("course_codes") or [])
-
-    if data.get("course_code") is not None:
-        requested_codes.add(data["course_code"])
-
-    # Resolve courses before creating the User, preventing registration
-    # from proceeding if any referenced course is missing.
-    courses = await get_courses_by_codes(
-        session,
-        requested_codes,
-    )
-
-    user = build_user(data, courses)
-
+    user = await build_user(session, data)
     session.add(user)
 
     try:
@@ -194,8 +137,7 @@ async def create_user_with_profile(
 
     except IntegrityError as exc:
         await session.rollback()
-
-        raise RegistrationConflictError("Email or student number is already registered") from exc
+        raise RegistrationConflictError("Database violation occurred during registration") from exc
 
     # Re-query to populate relationships needed for API serialization.
     result = await session.execute(

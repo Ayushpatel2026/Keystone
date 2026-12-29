@@ -7,7 +7,6 @@ from fastapi_users.db import SQLAlchemyBaseUserTableUUID
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
-    Enum,
     ForeignKeyConstraint,
     String,
     UniqueConstraint,
@@ -15,7 +14,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
+from app.core.database import Base, enum_column
 
 
 class UserRole(enum.StrEnum):
@@ -33,19 +32,6 @@ class SupervisorType(enum.StrEnum):
 class SupervisorVerificationStatus(enum.StrEnum):
     UNVERIFIED = "unverified"
     VERIFIED = "verified"
-
-
-def _enum_column(enum_type: type[enum.Enum], name: str) -> Enum:
-    # values_callable stores enum values ("student") instead of enum member
-    # names ("STUDENT"), matching the API and database representation.
-    return Enum(
-        enum_type,
-        name=name,
-        native_enum=False,
-        create_constraint=True,
-        length=20,
-        values_callable=lambda members: [member.value for member in members],
-    )
 
 
 def _role_constraints(
@@ -81,7 +67,10 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     first_name: Mapped[str] = mapped_column(String(100))
     last_name: Mapped[str] = mapped_column(String(100))
 
-    role: Mapped[UserRole] = mapped_column(_enum_column(UserRole, "user_role"))
+    # optional - Set only for mcmaster.ca addresses, the part before the @.
+    mac_id: Mapped[str | None] = mapped_column(String(50), unique=True)
+
+    role: Mapped[UserRole] = mapped_column(enum_column(UserRole, "user_role"))
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

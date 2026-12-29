@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+NOTE THIS IS A DEMO SCRIPT FOR POC PURPOSES. IT WILL NOT WORK ON LATEST CODE
+
 End-to-end happy path for the Keystone PoC, driven purely through the HTTP API.
 
     pip install requests
