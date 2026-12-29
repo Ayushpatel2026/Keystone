@@ -11,6 +11,7 @@ class UserRead(schemas.BaseUser[uuid.UUID]):
     # BaseUser includes id, email, is_active, is_superuser, is_verified.
     first_name: str
     last_name: str
+    mac_id: str | None
     role: UserRole
     created_at: datetime
     updated_at: datetime

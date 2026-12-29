@@ -24,11 +24,11 @@ export function TeamDetails({ team, studentId }: TeamDetailsProps) {
           {team.name}
         </Typography>
         <List dense>
-          {team.members.map(({ user, student_number }) => (
+          {team.members.map(({ user }) => (
             <ListItem key={user.id} disableGutters>
               <ListItemText
                 primary={`${fullName(user)}${user.id === studentId ? ' (you)' : ''}`}
-                secondary={`${user.email}${student_number ? ` · ${student_number}` : ''}`}
+                secondary={`${user.email}`}
               />
             </ListItem>
           ))}

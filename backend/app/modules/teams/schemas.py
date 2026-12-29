@@ -31,7 +31,6 @@ class TeamMemberRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     user: UserSummary
-    student_number: str | None
     joined_at: datetime
 
 

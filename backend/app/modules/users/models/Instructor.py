@@ -3,10 +3,9 @@ import uuid
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
+from app.core.database import Base, enum_column
 from app.modules.users.models.User import (
     UserRole,
-    _enum_column,
     _role_constraints,
 )
 
@@ -19,7 +18,7 @@ class Instructor(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
 
     role: Mapped[UserRole] = mapped_column(
-        _enum_column(UserRole, "user_role"),
+        enum_column(UserRole, "user_role"),
         default=UserRole.INSTRUCTOR,
         server_default=UserRole.INSTRUCTOR.value,
     )

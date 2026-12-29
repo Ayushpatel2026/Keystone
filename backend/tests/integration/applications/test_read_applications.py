@@ -78,7 +78,7 @@ async def world(session: AsyncSession) -> World:
 
     def student(name: str, course: Course) -> User:
         u = _user(UserRole.STUDENT, name)
-        u.student = Student(student_number=uuid.uuid4().hex[:10], course_id=course.id)
+        u.student = Student(course_id=course.id)
         return u
 
     def supervisor(name: str) -> User:

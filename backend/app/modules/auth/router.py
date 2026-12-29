@@ -12,6 +12,7 @@ from app.modules.users.schemas import (
 from app.modules.users.service import (
     CourseNotFoundError,
     RegistrationConflictError,
+    RegistrationNotAllowedError,
 )
 
 router = APIRouter(
@@ -24,15 +25,6 @@ router = APIRouter(
 router.include_router(fastapi_users.get_auth_router(auth_backend))
 
 
-# ================================================================
-# TODO: POC ONLY — registration permits users to select their own role.
-#
-# Production must derive or authorize roles through institutional
-# identity, enrollment records, or an administrator-controlled process.
-#
-# TODO: POC ONLY — SupervisorCreate allows users to select INTERNAL
-# and VERIFIED. This must be replaced with trusted verification logic.
-# ================================================================
 @router.post(
     "/register",
     response_model=UserReadUnion,
@@ -79,5 +71,11 @@ async def register(
     except RegistrationConflictError as exc:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
+            str(exc),
+        ) from None
+
+    except RegistrationNotAllowedError as exc:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
             str(exc),
         ) from None

@@ -82,7 +82,7 @@ async def world(session: AsyncSession) -> World:
     students = []
     for i in range(3):
         s = _user(UserRole.STUDENT, f"s{i}")
-        s.student = Student(student_number=uuid.uuid4().hex[:10], course_id=course.id)
+        s.student = Student(course_id=course.id)
         students.append(s)
 
     session.add_all([supervisor, other_supervisor, ta, instructor, *students])

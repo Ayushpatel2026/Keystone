@@ -52,7 +52,3 @@ class TeamMember(Base):
         viewonly=True,
         lazy="joined",
     )
-
-    @property
-    def student_number(self) -> str | None:
-        return self.user.student.student_number if self.user.student else None

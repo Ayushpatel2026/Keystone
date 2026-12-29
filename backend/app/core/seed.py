@@ -79,7 +79,6 @@ SEED_USERS: list[dict[str, Any]] = [
             "last_name": last,
             "email": f"{first}.{last}@mcmaster.ca".lower(),
             "role": UserRole.STUDENT,
-            "student_number": f"4000000{index:02d}",
             "course": SE_CODE,
         }
         for index, (first, last) in enumerate(
@@ -188,7 +187,6 @@ def _build_user(
             course_code = normalize_course_code(spec["course"])
 
             user.student = Student(
-                student_number=spec["student_number"],
                 course_id=courses[course_code].id,
             )
 
