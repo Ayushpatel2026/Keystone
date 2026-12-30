@@ -41,6 +41,7 @@
         Oct 2nd 2026   & Ayush Patel           & Added role backups and Definition of Done clarification  \\
         Oct 27th 2026  & Andrew Habib          & Clarify coverage report generation  \\
         Nov 21st 2026  & Ahmed Rashrash        & Replaced Jest with Vitest for frontend unit testing     \\
+        Dec 29th 2026  & Ahmed Rashrash        & Added formatting rules to the Coding Standard            \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -588,7 +589,8 @@ supervisors to manually mark a project as taken.
     \item \textbf{Integration testing:} pytest against PostgreSQL in Docker, a local test mail server (Mailpit) for email, and a stub of Avenue to Learn that can simulate failures.
     \item \textbf{Accessibility testing:} axe-core, run inside the Playwright end-to-end tests.
     \item \textbf{Performance testing:} Locust -- Python-based load testing at the load defined in the SRS, run before milestones.
-    \item \textbf{Mutation testing:} mutmut, on high-risk backend modules only (status lifecycle and capacity, team formation rules, role-based visibility).    \item \textit{Note: the technologies listed here reflect the team's current expectations and are not binding constraints. They may evolve as the project's design becomes more concrete.}
+    \item \textbf{Mutation testing:} mutmut, on high-risk backend modules only (status lifecycle and capacity, team formation rules, role-based visibility).
+    \item \textit{Note: the technologies listed here reflect the team's current expectations and are not binding constraints. They may evolve as the project's design becomes more concrete.}
 \end{itemize}
 
 \section{Use of AI and LLMs}
@@ -645,10 +647,17 @@ consistency, readability, maintainability, and code quality across the project:
 
 \begin{itemize}
     \item \textbf{Python / FastAPI:} Python code should adhere to \textbf{PEP 8}.
-          Ruff is the Python Linter used to enforce these standards and identify common code-quality issues.
+          Ruff is the Python Linter used to enforce these standards and identify common code-quality issues. Code is formatted with
+          \texttt{ruff format}, using 4-space indentation and a 100-character line
+          length.
 
     \item \textbf{Typescript / React:} Frontend code will follow consistent Typescript and React conventions
-          for naming, formatting, component structure, and static typing typically enforced by ESLint.
+          for naming, formatting, component structure, and static typing typically enforced by ESLint. Code is formatted with
+          Prettier, using 2-space indentation and an 80-column line width.
+
+    \item \textbf{LaTeX:} Documents are formatted with \texttt{latexindent} using
+          the repository's \texttt{.latexindent.yaml}, with 2-space indentation
+          and text wrapped at 80 columns.
 
     \item \textbf{Software Design/Architectural Principles:} \textbf{SOLID} and \textbf{GRASP} principles
           should be used to ensure proper design principles are followed such as single responsibility, separation of

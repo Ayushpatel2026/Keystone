@@ -1,12 +1,10 @@
 {
-    // Off globally so LaTeX files are not reformatted on save.
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
     "latex-workshop.formatting.latex": "latexindent",
     "latex-workshop.formatting.latexindent.args": [
         "-c",
         "%DIR%/",
         "%TMPFILE%",
-        "-y=defaultIndent: '%INDENT%'",
         "-m",
         "-l",
         "%WORKSPACE_FOLDER%/.latexindent.yaml"
