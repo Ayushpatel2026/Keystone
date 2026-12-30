@@ -418,7 +418,7 @@ Dec 3rd 2026  & 1.7 & Update SRS with changes from Dr. Smith SRS walkthrough\\
     MacID & A McMaster University user account identifier.\\
     Avenue to Learn (Avenue) & McMaster's learning management system. It holds course enrollment for courses that have
     an Avenue site, which is optional. \\
-    Enrollment list & The file exported from Avenue to Learn and uploaded to \projname{} listing a course's enrolled students (student number, MacID, first and last name, email).\\
+    Enrollment list & The file exported from Avenue to Learn and uploaded to \projname{} listing a course's enrolled students (MacID, first and last name, email).\\
     Reviewer & The instructor, or a TA when TA approval is enabled for the course.\\
     Internal supervisor & A supervisor who registered with a verified mcmaster.ca email address.\\
     External supervisor & A supervisor who registered with a non-McMaster email address.\\
@@ -2004,7 +2004,7 @@ Advisory means the team and reviewer will receive AI-generated advice about the 
     \item \textbf{Course Resource}: Can be a course outline, timeline, guidelines, FAQ, past capstone
     example, or any other course related content that the instructor may post.
     \item \textbf{Audit Log}: A record of each user action, including who took it, what it was, which record it affected, and when (see \nfrref{NFR_AuditLog}).
-    \item \textbf{Enrollment Entry}: A row of an imported enrollment list (student number, MacID, name, email, course),
+    \item \textbf{Enrollment Entry}: A row of an imported enrollment list (MacID, name, email, course),
     claimed by a matching registered student.
   \end{itemize}
 
@@ -2128,7 +2128,6 @@ Advisory means the team and reviewer will receive AI-generated advice about the 
       % USER: STUDENT
       \multicolumn{3}{|l|}{\textbf{Student (Child of User)}}\\ \hline
       mac\_id & String & McMaster MacID is the local part of a @mcmaster.ca email; \texttt{user\_name} is authoritative. \\ \hline
-      student\_number & String & McMaster student number, unique per student \\ \hline
       enrolled\_course & Course & Capstone course in which the student is enrolled. \\ \hline
       enrollment\_status & Enum & UNCONFIRMED (self-declared), ENROLLED (matched) or FLAGGED \\ \hline
 
@@ -2385,7 +2384,7 @@ Advisory means the team and reviewer will receive AI-generated advice about the 
   \subsubsection{Enrollment Data}
   \begin{enumerate}
     \item[]\reqitem{dprnum}{DPR_MinimalEnrollmentData} The system shall import only the enrollment fields it needs (
-      student number, MacID, first and last name, and email) from an uploaded enrollment list file.
+      MacID, first and last name, and email) from an uploaded enrollment list file.
     \item[]\reqitem{dprnum}{DPR_EnrollmentDataClassification} The system shall treat imported enrollment data as student information, subject to \dprref{DPR_EndOfTermStudentDataDeletion} and \dprref{DPR_FIPPACompliance}.
   \end{enumerate}
 
