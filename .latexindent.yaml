@@ -1,4 +1,13 @@
+defaultIndent: "  "
 modifyLineBreaks:
   textWrapOptions:
     columns: 80
     when: after
+    blocksBeginWith:
+      other: '\\(?:textbf|textit|texttt|emph|projname|progname|rationale|fitcrit|wss|plt)\b|\(|``'
+    blocksEndBefore:
+      other: '\\begin\{|\\\[|\\end\{|\\item\b|\\(?:rationale|fitcrit)\b'
+lookForAlignDelims:
+  tabular: 0
+  tabularx: 0
+  longtable: 0
