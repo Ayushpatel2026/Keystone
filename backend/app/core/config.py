@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     database_url: str = ""
     secret_key: str = ""  # KEYSTONE_SECRET_KEY in .env
     access_token_lifetime_seconds: int = 3600
+    # TODO - change this once we decide on the email provider
+    email_provider: str = "console"
+    frontend_url: str = "http://localhost:5173"
 
     model_config = SettingsConfigDict(env_file=".env", env_prefix="KEYSTONE_", extra="ignore")
 

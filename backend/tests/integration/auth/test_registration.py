@@ -1,30 +1,7 @@
-from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
-import pytest_asyncio
-from httpx import ASGITransport, AsyncClient, Response
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.core.database import get_session
-from app.main import create_app
-from app.modules.courses.models import Course, CourseProgram
-
-
-@pytest_asyncio.fixture
-async def api(session: AsyncSession) -> AsyncIterator[AsyncClient]:
-    session.add(Course(code="SFWRENG 4G06", name="SE Capstone", program=CourseProgram.SE))
-    await session.commit()
-
-    app = create_app()
-
-    async def use_test_session() -> AsyncSession:
-        return session
-
-    app.dependency_overrides[get_session] = use_test_session
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        yield client
-    await app.state.engine.dispose()
+from httpx import AsyncClient, Response
 
 
 async def register(api: AsyncClient, **overrides: Any) -> Response:

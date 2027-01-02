@@ -42,7 +42,7 @@ async def apply_to_project_endpoint(
         ) from None
     except service.CourseMismatchError:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="The team and the project belong to different courses",
         ) from None
     except service.ProjectNotOpenError as exc:
