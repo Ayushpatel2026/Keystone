@@ -7,6 +7,7 @@ from app.modules.auth.users import fastapi_users
 from app.modules.users.models import User
 from app.modules.users.schemas import (
     UserCreate,
+    UserRead,
     UserReadUnion,
 )
 from app.modules.users.service import (
@@ -21,8 +22,11 @@ router = APIRouter(
 )
 
 
-# POST /auth/login and POST /auth/logout
-router.include_router(fastapi_users.get_auth_router(auth_backend))
+# POST /auth/login and POST /auth/logout, unverified users cannot log in
+router.include_router(fastapi_users.get_auth_router(auth_backend, requires_verification=True))
+
+# POST /auth/request-verify-token (send or resend) and POST /auth/verify
+router.include_router(fastapi_users.get_verify_router(UserRead))
 
 
 @router.post(
@@ -64,7 +68,7 @@ async def register(
 
     except CourseNotFoundError as exc:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
             f"Course not found: {exc}",
         ) from None
 
@@ -76,6 +80,6 @@ async def register(
 
     except RegistrationNotAllowedError as exc:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
             str(exc),
         ) from None

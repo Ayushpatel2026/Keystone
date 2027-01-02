@@ -1,3 +1,4 @@
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -10,6 +11,7 @@ from app.modules.applications.router import router as applications_router
 from app.modules.auth.router import router as auth_router
 from app.modules.courses.router import router as courses_router
 from app.modules.health.router import router as health_router
+from app.modules.notifications.email.email_factory import get_email_provider
 from app.modules.projects.router import router as projects_router
 from app.modules.teams.router import router as teams_router
 from app.modules.users.router import router as users_router
@@ -28,6 +30,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     # Load application configuration.
     settings = get_settings()
+
+    logging.basicConfig(level=logging.INFO)
+
+    # Fail at startup if the email provider is misconfigured.
+    get_email_provider()
 
     # Create the FastAPI application.
     app = FastAPI(
